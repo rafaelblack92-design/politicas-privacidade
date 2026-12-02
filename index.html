@@ -10,23 +10,24 @@
   <style>
     /* Paleta oficial do Gerenciador de Páscoa (ui/theme/Color.kt — Material Design 3 Claro & Escuro) */
     :root {
-      --primary: #FF8A65;            /* CorSalmao adaptada para alto impacto no modo claro */
-      --primary-text: #C44622;       /* Alto contraste AA/AAA sobre superfícies claras */
+      --primary: #C44622;            /* Terracota salmão com alto contraste AA sobre superfícies claras */
+      --primary-accent: #FF8A65;     /* CorSalmao */
       --on-primary: #FFFFFF;
       --primary-container: #FFE4DA;
       --on-primary-container: #471506;
 
-      --secondary: #E69500;          /* StatusPendente / Caramelo Dourado */
+      --secondary: #C97A00;          /* StatusPendente / Caramelo Dourado */
       --on-secondary: #FFFFFF;
       --secondary-container: #FFF0D1;
       --on-secondary-container: #452800;
 
-      --tertiary: #9B30D9;           /* corRoxo / Amora Suave */
+      --tertiary: #8A24C4;           /* corRoxo / Amora Suave */
       --on-tertiary: #FFFFFF;
       --tertiary-container: #F3E3FF;
       --on-tertiary-container: #330954;
 
       --success: #2E8B57;            /* StatusEntregue / Verde confirmação */
+      --on-success: #FFFFFF;
       --success-container: #DCF5E7;
       --on-success-container: #0B381E;
 
@@ -40,16 +41,17 @@
 
       --hero-start: #5B2116;         /* Chocolate quente */
       --hero-mid: #B44327;           /* Terracota salmão */
-      --hero-end: #F07B56;           /* Salmão luminoso */
-      --shadow-card: 0 2px 10px rgba(180, 67, 39, 0.07), 0 8px 24px rgba(30, 20, 16, 0.05);
+      --hero-end: #E87150;           /* Salmão luminoso */
+      --shadow-card: 0 2px 10px rgba(180, 67, 39, 0.06), 0 8px 24px rgba(30, 20, 16, 0.04);
       --radius-card: 18px;
       --radius-pill: 999px;
+      --topbar-h: 58px;
     }
 
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
         --primary: #FF9E80;          /* CorSalmao oficial do Color.kt */
-        --primary-text: #FFAB91;
+        --primary-accent: #FF9E80;
         --on-primary: #3A1205;
         --primary-container: #4F2316;
         --on-primary-container: #FFDAD0;
@@ -65,6 +67,7 @@
         --on-tertiary-container: #F2D6FF;
 
         --success: #66BB6A;
+        --on-success: #082912;
         --success-container: #183A24;
         --on-success-container: #C8F2D6;
 
@@ -79,13 +82,13 @@
         --hero-start: #26100C;
         --hero-mid: #5E2216;
         --hero-end: #A34229;
-        --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.48);
+        --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.44);
       }
     }
 
     :root[data-theme="dark"] {
       --primary: #FF9E80;            /* CorSalmao oficial do Color.kt */
-      --primary-text: #FFAB91;
+      --primary-accent: #FF9E80;
       --on-primary: #3A1205;
       --primary-container: #4F2316;
       --on-primary-container: #FFDAD0;
@@ -101,6 +104,7 @@
       --on-tertiary-container: #F2D6FF;
 
       --success: #66BB6A;
+      --on-success: #082912;
       --success-container: #183A24;
       --on-success-container: #C8F2D6;
 
@@ -115,7 +119,7 @@
       --hero-start: #26100C;
       --hero-mid: #5E2216;
       --hero-end: #A34229;
-      --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.48);
+      --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.44);
     }
 
     * {
@@ -131,27 +135,36 @@
       font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
       background-color: var(--bg);
       color: var(--on-bg);
-      line-height: 1.68;
+      line-height: 1.72;
       font-size: 16px;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Barra superior fixa inspirada na TopAppBar do Gerenciador de Páscoa */
+    svg.icon {
+      width: 1em;
+      height: 1em;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    /* Barra superior fixa + linha de progresso de leitura */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      z-index: 30;
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid color-mix(in srgb, var(--outline) 65%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 60%, transparent);
     }
 
     .topbar-inner {
-      max-width: 860px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 10px 18px;
+      min-height: var(--topbar-h);
+      padding: 8px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -165,19 +178,20 @@
       text-decoration: none;
       color: var(--on-surface);
       font-weight: 700;
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       letter-spacing: -0.01em;
+      min-width: 0;
     }
 
     .brand-logo-sm {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       overflow: hidden;
       flex-shrink: 0;
       background: #FFFBF5;
       border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
-      box-shadow: 0 2px 8px rgba(180, 67, 39, 0.22);
+      box-shadow: 0 2px 6px rgba(180, 67, 39, 0.24);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -188,42 +202,65 @@
       font-size: 0.72rem;
       font-weight: 500;
       color: var(--on-surface-variant);
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
-    .theme-btn {
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .action-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       background: var(--surface-variant);
       color: var(--on-surface);
-      border: 1px solid color-mix(in srgb, var(--outline) 75%, transparent);
+      border: 1px solid color-mix(in srgb, var(--outline) 65%, transparent);
       border-radius: var(--radius-pill);
-      padding: 7px 14px;
-      font-size: 0.84rem;
+      padding: 7px 13px;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.1s ease, color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
     }
 
-    .theme-btn:hover {
+    .action-btn:hover {
       background: var(--primary-container);
       color: var(--on-primary-container);
-      border-color: color-mix(in srgb, var(--primary) 50%, transparent);
     }
 
-    .theme-btn:active {
+    .action-btn:active {
       transform: scale(0.97);
     }
 
-    /* Cabeçalho Hero com gradiente Chocolate & Salmão e ícone vetorial do app */
+    .action-btn svg.icon {
+      width: 15px;
+      height: 15px;
+    }
+
+    .reading-track {
+      height: 3px;
+      width: 100%;
+      background: color-mix(in srgb, var(--outline) 35%, transparent);
+    }
+
+    .reading-progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--tertiary));
+      transition: width 0.08s linear;
+    }
+
+    /* Cabeçalho Hero com gradiente Chocolate & Salmão e borda curva orgânica */
     .hero {
       position: relative;
-      background: linear-gradient(135deg, var(--hero-start) 0%, var(--hero-mid) 54%, var(--hero-end) 100%);
+      background: linear-gradient(135deg, var(--hero-start) 0%, var(--hero-mid) 56%, var(--hero-end) 100%);
       color: #FFFFFF;
-      padding: 40px 20px 72px;
-      text-align: center;
-      overflow: hidden;
+      padding: 36px 20px 60px;
+      overflow-x: clip;
     }
 
     .hero::before {
@@ -231,8 +268,8 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 16% 22%, rgba(255, 195, 160, 0.26), transparent 44%),
-        radial-gradient(circle at 86% 78%, rgba(214, 140, 255, 0.18), transparent 48%);
+        radial-gradient(circle at 14% 20%, rgba(255, 195, 160, 0.24), transparent 44%),
+        radial-gradient(circle at 86% 78%, rgba(214, 140, 255, 0.16), transparent 46%);
       pointer-events: none;
     }
 
@@ -241,7 +278,7 @@
       bottom: -1px;
       left: 0;
       right: 0;
-      height: 28px;
+      height: 24px;
       pointer-events: none;
     }
 
@@ -253,128 +290,281 @@
 
     .hero-inner {
       position: relative;
-      max-width: 780px;
+      max-width: 1080px;
       margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      flex: 1 1 540px;
     }
 
     .app-icon-wrap {
-      width: 88px;
-      height: 88px;
-      margin: 0 auto 16px;
-      border-radius: 22px;
+      width: 74px;
+      height: 74px;
+      border-radius: 20px;
       background: #FFFBF5;
-      box-shadow: 0 12px 30px rgba(40, 12, 5, 0.42), 0 0 0 4px rgba(255, 255, 255, 0.28);
+      box-shadow: 0 10px 28px rgba(40, 12, 5, 0.42), 0 0 0 3px rgba(255, 255, 255, 0.24);
       overflow: hidden;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .hero h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.7rem, 4vw, 2.35rem);
+      margin: 0 0 8px;
+      font-size: clamp(1.65rem, 3.6vw, 2.25rem);
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.18;
+      line-height: 1.15;
     }
 
     .hero p {
-      margin: 0 auto;
-      max-width: 640px;
-      font-size: 1rem;
+      margin: 0;
+      max-width: 620px;
+      font-size: 0.98rem;
       color: rgba(255, 255, 255, 0.93);
     }
 
     .trust-pills {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       gap: 8px;
-      margin-top: 20px;
+      margin-top: 16px;
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 13px;
+      padding: 5px 12px;
       border-radius: var(--radius-pill);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.26);
       color: #FFFFFF;
     }
 
-    .meta-bar {
-      margin-top: 16px;
-      font-size: 0.86rem;
-      color: rgba(255, 255, 255, 0.88);
+    .pill svg.icon {
+      width: 14px;
+      height: 14px;
+    }
+
+    .hero-meta-box {
+      background: rgba(38, 16, 12, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.93);
+      line-height: 1.65;
+      flex-shrink: 0;
+    }
+
+    .hero-meta-box div strong {
+      color: #FFFFFF;
+    }
+
+    /* Faixa horizontal fixa no mobile (< 900px) */
+    .mobile-toc {
+      display: none;
+      position: sticky;
+      top: calc(var(--topbar-h) + 3px);
+      z-index: 25;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 60%, transparent);
+    }
+
+    .mobile-toc-scroll {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px 10px;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 16px;
+      scrollbar-width: none;
     }
 
-    .meta-sep {
-      opacity: 0.6;
+    .mobile-toc-scroll::-webkit-scrollbar {
+      display: none;
     }
 
-    /* Container principal estilo ElevatedCard do Material 3 */
-    .container {
-      max-width: 860px;
-      margin: -28px auto 48px;
-      padding: 0 16px;
-      position: relative;
-      z-index: 2;
+    .mobile-toc a {
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-variant);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
-    .stack {
+    .mobile-toc a.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+    }
+
+    /* Layout Editorial em 2 Colunas (Sidebar Sticky + Conteúdo) */
+    .page-layout {
+      max-width: 1120px;
+      margin: 28px auto 56px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: calc(var(--topbar-h) + 24px);
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    .m3-card {
+    .sidebar-panel {
       background: var(--surface);
-      border: 1px solid color-mix(in srgb, var(--outline) 65%, transparent);
+      border: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
       border-radius: var(--radius-card);
       box-shadow: var(--shadow-card);
-      padding: clamp(20px, 3.5vw, 32px);
+      padding: 16px 12px;
     }
 
-    /* Cartão de resumo direto em destaque Salmão Container */
+    .sidebar-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 10px 10px;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border-left: 3px solid transparent;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      line-height: 1.3;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sidebar-nav a:hover {
+      background: var(--surface-variant);
+      color: var(--on-surface);
+    }
+
+    .sidebar-nav a.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .sidebar-top-link {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid color-mix(in srgb, var(--outline) 50%, transparent);
+    }
+
+    .sidebar-top-link a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      border-radius: 8px;
+    }
+
+    .sidebar-top-link a:hover {
+      background: var(--surface-variant);
+    }
+
+    .sidebar-trust {
+      background: var(--success-container);
+      color: var(--on-success-container);
+      border: 1px solid color-mix(in srgb, var(--success) 32%, transparent);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .sidebar-trust-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    /* Coluna de Leitura Editorial */
+    .editorial-content {
+      min-width: 0;
+      max-width: 760px;
+    }
+
     .summary-card {
       background: var(--primary-container);
       color: var(--on-primary-container);
-      border: 1px solid color-mix(in srgb, var(--primary) 42%, transparent);
+      border: 1px solid color-mix(in srgb, var(--primary) 34%, transparent);
       border-radius: var(--radius-card);
       padding: 20px 22px;
       display: flex;
       gap: 14px;
       align-items: flex-start;
-      box-shadow: var(--shadow-card);
+      margin-bottom: 32px;
     }
 
     .summary-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
       background: var(--primary);
       color: var(--on-primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
       flex-shrink: 0;
     }
 
-    .summary-title {
+    .summary-icon svg.icon {
+      width: 22px;
+      height: 22px;
+    }
+
+    .summary-card strong.summary-title {
       display: block;
       font-size: 1.04rem;
-      font-weight: 700;
-      margin-bottom: 5px;
-      color: var(--on-primary-container);
+      margin-bottom: 4px;
     }
 
     .summary-card p {
@@ -383,65 +573,21 @@
       color: var(--on-primary-container);
     }
 
-    /* Índice estilo chips navegáveis */
-    .section-eyebrow {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--primary-text);
-      margin: 0 0 10px 4px;
-    }
-
-    nav.toc-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    nav.toc-grid a {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 13px;
-      border-radius: var(--radius-pill);
-      background: var(--surface-variant);
-      color: var(--on-surface);
-      text-decoration: none;
-      font-size: 0.87rem;
-      font-weight: 500;
-      border: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
-    }
-
-    nav.toc-grid a:hover {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      border-color: color-mix(in srgb, var(--primary) 50%, transparent);
-      transform: translateY(-1px);
-      text-decoration: none;
-    }
-
-    nav.toc-grid a:active {
-      transform: scale(0.98);
-    }
-
-    /* Seções da política com ícones tonais Material 3 */
     .policy-section {
-      scroll-margin-top: 76px;
+      scroll-margin-top: calc(var(--topbar-h) + 28px);
+      padding-bottom: 28px;
     }
 
     .policy-section + .policy-section {
-      margin-top: 28px;
-      padding-top: 26px;
-      border-top: 1px solid color-mix(in srgb, var(--outline) 60%, transparent);
+      padding-top: 28px;
+      border-top: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
     }
 
     .sec-head {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .sec-badge {
@@ -451,10 +597,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.12rem;
       flex-shrink: 0;
       background: var(--primary-container);
       color: var(--on-primary-container);
+    }
+
+    .sec-badge svg.icon {
+      width: 20px;
+      height: 20px;
     }
 
     .sec-badge.amber {
@@ -474,21 +624,22 @@
 
     h2 {
       margin: 0;
-      font-size: 1.2rem;
+      font-size: 1.24rem;
       font-weight: 700;
       color: var(--on-surface);
       line-height: 1.3;
+      letter-spacing: -0.01em;
     }
 
     h3 {
       font-size: 1rem;
       font-weight: 700;
       margin: 18px 0 6px;
-      color: var(--primary-text);
+      color: var(--primary);
     }
 
     p {
-      margin: 0 0 11px;
+      margin: 0 0 12px;
       color: var(--on-surface);
     }
 
@@ -497,67 +648,68 @@
     }
 
     ul {
-      margin: 6px 0 12px;
+      margin: 6px 0 14px;
       padding-left: 20px;
     }
 
     li {
-      margin-bottom: 7px;
+      margin-bottom: 8px;
       color: var(--on-surface);
     }
 
     .muted {
       color: var(--on-surface-variant);
-      font-size: 0.93rem;
+      font-size: 0.94rem;
     }
 
-    /* Blocos de informação em grade */
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .info-tile {
-      background: var(--surface-variant);
+      background: var(--surface);
       border-radius: 14px;
-      padding: 14px 16px;
-      border: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
+      padding: 15px 16px;
+      border: 1px solid color-mix(in srgb, var(--outline) 60%, transparent);
+      box-shadow: var(--shadow-card);
     }
 
     .info-tile .label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--primary-text);
-      margin-bottom: 5px;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 6px;
     }
 
     .info-tile .value {
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       color: var(--on-surface);
       line-height: 1.5;
     }
 
-    /* Lista destacada com barra lateral colorida */
     .feature-list {
       list-style: none;
       padding: 0;
-      margin: 12px 0 0;
+      margin: 14px 0 0;
       display: grid;
       gap: 10px;
     }
 
     .feature-list li {
       margin: 0;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--surface-variant);
-      border-left: 3px solid var(--primary);
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--outline) 50%, transparent);
+      border-left: 4px solid var(--primary);
       font-size: 0.95rem;
+      box-shadow: var(--shadow-card);
     }
 
     .feature-list li.accent-amber {
@@ -578,19 +730,66 @@
       padding: 15px 18px;
       border-radius: 14px;
       background: var(--secondary-container);
-      border: 1px solid color-mix(in srgb, var(--secondary) 38%, transparent);
+      border: 1px solid color-mix(in srgb, var(--secondary) 36%, transparent);
       color: var(--on-secondary-container);
       font-size: 0.95rem;
     }
 
-    /* Cartão de contato */
+    /* Resumo técnico colapsável opcional para leitura rápida */
+    .tech-details {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--outline) 60%, transparent);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .tech-details summary {
+      list-style: none;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+    }
+
+    .tech-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .tech-details summary:hover {
+      background: color-mix(in srgb, var(--primary-container) 40%, transparent);
+    }
+
+    .tech-details .chevron {
+      transition: transform 0.2s ease;
+    }
+
+    .tech-details[open] .chevron {
+      transform: rotate(180deg);
+    }
+
+    .tech-details-body {
+      padding: 12px 16px 14px;
+      border-top: 1px solid color-mix(in srgb, var(--outline) 50%, transparent);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: 6px;
+    }
+
     .contact-card {
       background: var(--primary-container);
       color: var(--on-primary-container);
-      border-radius: 16px;
-      padding: 20px 22px;
+      border-radius: 18px;
+      padding: 22px 24px;
       margin-top: 14px;
-      border: 1px solid color-mix(in srgb, var(--primary) 38%, transparent);
+      border: 1px solid color-mix(in srgb, var(--primary) 32%, transparent);
     }
 
     .contact-card p {
@@ -603,13 +802,20 @@
     }
 
     a {
-      color: var(--primary-text);
+      color: var(--primary);
       text-underline-offset: 3px;
     }
 
     .contact-card a {
       color: var(--on-primary-container);
       font-weight: 700;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
     }
 
     .btn-email,
@@ -619,40 +825,56 @@
       gap: 8px;
       background-color: var(--primary);
       color: var(--on-primary);
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 0.95rem;
-      margin-top: 10px;
+      font-size: 0.93rem;
       text-decoration: none;
-      box-shadow: 0 3px 10px color-mix(in srgb, var(--primary) 34%, transparent);
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--primary) 30%, transparent);
       transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn-email:hover,
     .contact-card a.btn-email:hover {
-      filter: brightness(0.94);
+      filter: brightness(0.92);
       transform: translateY(-1px);
       text-decoration: none;
-      box-shadow: 0 5px 14px color-mix(in srgb, var(--primary) 42%, transparent);
     }
 
-    .btn-email:active,
-    .contact-card a.btn-email:active {
-      transform: translateY(0);
+    .btn-copy-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      color: var(--on-surface);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-copy-inline:hover {
+      background: var(--surface-variant);
+    }
+
+    .btn-copy-inline:active {
+      transform: scale(0.97);
     }
 
     .contact-hint {
-      margin-top: 10px;
+      margin-top: 12px;
       font-size: 0.86rem;
-      opacity: 0.86;
+      opacity: 0.88;
       line-height: 1.5;
     }
 
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.84em;
-      background: color-mix(in srgb, var(--primary-container) 62%, var(--surface-variant));
+      background: color-mix(in srgb, var(--primary-container) 58%, var(--surface-variant));
       color: var(--on-surface);
       padding: 2px 6px;
       border-radius: 6px;
@@ -660,106 +882,188 @@
     }
 
     footer {
+      border-top: 1px solid color-mix(in srgb, var(--outline) 50%, transparent);
       text-align: center;
       color: var(--on-surface-variant);
       font-size: 0.86rem;
-      padding: 8px 16px 56px;
+      padding: 24px 16px 42px;
     }
 
-    /* Botão flutuante Voltar ao Topo (FAB estilo Material 3) */
+    /* Botão flutuante Voltar ao Topo */
     .back-to-top {
       position: fixed;
       right: 20px;
-      bottom: 24px;
-      z-index: 30;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 11px 16px;
-      border-radius: var(--radius-pill);
-      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
-      background: var(--primary);
+      bottom: 22px;
+      z-index: 35;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      border: none;
+      background-color: var(--primary);
       color: var(--on-primary);
-      font-size: 0.86rem;
-      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 38%, rgba(0, 0, 0, 0.24));
+      box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 36%, rgba(0, 0, 0, 0.24));
       opacity: 0;
       visibility: hidden;
-      transform: translateY(14px) scale(0.95);
-      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease, filter 0.15s ease;
+      transform: translateY(14px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, filter 0.15s ease;
+    }
+
+    .back-to-top svg.icon {
+      width: 22px;
+      height: 22px;
     }
 
     .back-to-top.visible {
       opacity: 1;
       visibility: visible;
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
     }
 
     .back-to-top:hover {
-      filter: brightness(0.94);
-      transform: translateY(-2px) scale(1.02);
+      filter: brightness(0.92);
+      transform: translateY(-2px);
     }
 
     .back-to-top:active {
-      transform: translateY(0) scale(0.97);
+      transform: scale(0.95);
     }
 
     .back-to-top:focus-visible,
-    .theme-btn:focus-visible,
-    nav.toc-grid a:focus-visible,
-    .btn-email:focus-visible {
+    .action-btn:focus-visible,
+    .sidebar-nav a:focus-visible,
+    .mobile-toc a:focus-visible,
+    .btn-email:focus-visible,
+    .btn-copy-inline:focus-visible {
       outline: 3px solid var(--primary);
       outline-offset: 2px;
     }
 
-    @media (max-width: 560px) {
+    /* Notificação discreta ao copiar e-mail */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 40;
+      transform: translate(-50%, 16px);
+      background: var(--on-bg);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    /* Responsividade */
+    @media (max-width: 900px) {
+      .sidebar {
+        display: none;
+      }
+      .mobile-toc {
+        display: block;
+      }
+      .page-layout {
+        grid-template-columns: 1fr;
+        gap: 0;
+        margin-top: 22px;
+      }
+      .editorial-content {
+        max-width: 100%;
+      }
+      .policy-section {
+        scroll-margin-top: calc(var(--topbar-h) + 64px);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner {
+        padding: 8px 14px;
+      }
+      .action-label-desktop {
+        display: none;
+      }
+      .hero {
+        padding: 28px 16px 48px;
+      }
+      .hero-main {
+        flex-direction: column;
+        gap: 14px;
+      }
+      .hero-meta-box {
+        width: 100%;
+      }
       .summary-card {
         flex-direction: column;
       }
-      .topbar-inner {
-        padding: 10px 14px;
-      }
-      .back-to-top {
-        right: 14px;
-        bottom: 18px;
-        padding: 12px;
-      }
-      .back-to-top .btt-label {
-        display: none;
+      .page-layout {
+        padding: 0 16px;
       }
     }
 
     @media print {
-      .topbar, .hero-curve-edge, .toc-card, .back-to-top {
+      .topbar,
+      .mobile-toc,
+      .sidebar,
+      .hero-curve-edge,
+      .back-to-top,
+      .toast,
+      .btn-copy-inline {
         display: none !important;
       }
       .hero {
         background: none;
         color: #000000;
-        padding: 12px 0;
+        padding: 8px 0 18px;
+        border-bottom: 2px solid #CCCCCC;
       }
-      .hero p, .meta-bar, .pill {
-        color: #333333;
+      .hero p,
+      .pill,
+      .hero-meta-box {
+        color: #222222;
+        background: none;
         border-color: #CCCCCC;
       }
-      .container {
-        margin-top: 0;
+      .page-layout {
+        display: block;
+        margin: 18px 0;
+        padding: 0;
       }
-      .m3-card, .summary-card, .contact-card, .callout-box {
+      .editorial-content {
+        max-width: 100%;
+      }
+      .feature-list li,
+      .info-tile,
+      .callout-box,
+      .contact-card,
+      .summary-card {
         box-shadow: none;
-        border: 1px solid #DDDDDD;
+      }
+      .tech-details {
+        display: block;
       }
     }
   </style>
 </head>
 <body>
-  <div class="topbar">
+  <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#topo">
         <span class="brand-logo-sm" aria-hidden="true">
           <!-- Logo vetorial oficial do Gerenciador de Páscoa (versão compacta) -->
-          <svg viewBox="0 0 108 108" width="36" height="36" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 108 108" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="gp-pot-sm" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#FFA57A"/>
@@ -771,29 +1075,22 @@
               </linearGradient>
             </defs>
             <rect width="108" height="108" fill="#FFFBF5"/>
-            <!-- Utensílios ao fundo -->
             <g stroke="#4A2010" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
               <rect x="24" y="25" width="9" height="30" rx="4" transform="rotate(-24 28 40)" fill="#FF8C5A"/>
               <rect x="35" y="27" width="8" height="28" rx="4" transform="rotate(-14 39 41)" fill="#F2A922"/>
               <ellipse cx="75" cy="36" rx="8" ry="15" transform="rotate(28 75 36)" fill="none" stroke="#5A2A14" stroke-width="2.2"/>
               <ellipse cx="79" cy="43" rx="7.5" ry="14" transform="rotate(42 79 43)" fill="none" stroke="#5A2A14" stroke-width="2"/>
             </g>
-            <!-- Chapéu de chef -->
             <path d="M42 36 C36 33 36 23 44 20 C47 12 62 12 65 20 C73 22 73 33 67 36 L65 46 H44 Z" fill="url(#gp-hat-sm)" stroke="#4A2010" stroke-width="2.6" stroke-linejoin="round"/>
-            <!-- Cookies -->
             <circle cx="54" cy="49" r="9.5" fill="#F4B950" stroke="#4A2010" stroke-width="2.4"/>
             <circle cx="50.5" cy="46.5" r="1.4" fill="#4A2010"/>
             <circle cx="57.5" cy="46.5" r="1.4" fill="#4A2010"/>
             <circle cx="54" cy="51.5" r="1.7" fill="#B72B2B"/>
             <circle cx="40" cy="55" r="8" fill="#F6C86E" stroke="#4A2010" stroke-width="2.4"/>
-            <!-- Alças da panela -->
             <path d="M25 61 C16 60 16 71 27 71" fill="#FF8450" stroke="#4A2010" stroke-width="2.8" stroke-linecap="round"/>
             <path d="M83 61 C92 60 92 71 81 71" fill="#FF8450" stroke="#4A2010" stroke-width="2.8" stroke-linecap="round"/>
-            <!-- Corpo da panela -->
             <path d="M25 58 H83 L79 79 C77 85 70 88 54 88 C38 88 31 85 29 79 Z" fill="url(#gp-pot-sm)" stroke="#4A2010" stroke-width="2.8" stroke-linejoin="round"/>
-            <!-- Borda lilás -->
             <path d="M23 57.5 Q54 64.5 85 57.5 Q86 61 83 62 Q54 69 25 62 Q22 61 23 57.5 Z" fill="#D9A7F0" stroke="#4A2010" stroke-width="2.2"/>
-            <!-- Brilho e rostinho kawaii -->
             <path d="M34 75 V67 H40" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
             <circle cx="44" cy="73" r="3.2" fill="#3B190B"/>
             <circle cx="64" cy="73" r="3.2" fill="#3B190B"/>
@@ -805,197 +1102,210 @@
           <span class="brand-sub">Política de Privacidade</span>
         </span>
       </a>
-      <button type="button" class="theme-btn" id="themeToggle" aria-label="Alternar tema claro ou escuro">
-        <span id="themeIcon" aria-hidden="true">🌙</span>
-        <span id="themeLabel">Tema</span>
-      </button>
+
+      <div class="topbar-actions">
+        <button type="button" class="action-btn" id="copyEmailTop" aria-label="Copiar e-mail de suporte" title="Copiar e-mail de suporte">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span class="action-label-desktop">Copiar e-mail</span>
+        </button>
+
+        <button type="button" class="action-btn" id="printPageBtn" aria-label="Imprimir ou salvar em PDF" title="Imprimir ou salvar em PDF">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span class="action-label-desktop">PDF</span>
+        </button>
+
+        <button type="button" class="action-btn" id="themeToggle" aria-label="Alternar tema claro ou escuro">
+          <span id="themeIcon" aria-hidden="true"></span>
+          <span id="themeLabel">Tema</span>
+        </button>
+      </div>
     </div>
-  </div>
+    <div class="reading-track" aria-hidden="true">
+      <div class="reading-progress" id="readingProgress"></div>
+    </div>
+  </header>
 
-  <header class="hero" id="topo">
+  <section class="hero" id="topo">
     <div class="hero-inner">
-      <div class="app-icon-wrap" aria-hidden="true">
-        <!-- Logo vetorial oficial do Gerenciador de Páscoa inspirada no ícone da Play Store -->
-        <svg viewBox="0 0 108 108" width="88" height="88" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="gp-aura" cx="50%" cy="56%" r="48%">
-              <stop offset="0%" stop-color="#FFD4BD" stop-opacity="0.55"/>
-              <stop offset="70%" stop-color="#FFEAD8" stop-opacity="0.18"/>
-              <stop offset="100%" stop-color="#FFFBF5" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="gp-pot" x1="0.1" y1="0" x2="0.9" y2="1">
-              <stop offset="0%" stop-color="#FFB18B"/>
-              <stop offset="48%" stop-color="#FF7F4C"/>
-              <stop offset="100%" stop-color="#EE5424"/>
-            </linearGradient>
-            <linearGradient id="gp-hat" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="68%" stop-color="#FFF2F9"/>
-              <stop offset="100%" stop-color="#F6BBE0"/>
-            </linearGradient>
-            <linearGradient id="gp-wood" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#FFC75F"/>
-              <stop offset="100%" stop-color="#D98316"/>
-            </linearGradient>
-            <linearGradient id="gp-bottle" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#9EF3FF"/>
-              <stop offset="55%" stop-color="#38CCF5"/>
-              <stop offset="100%" stop-color="#1E9CD7"/>
-            </linearGradient>
-            <linearGradient id="gp-rim" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#C88EE8"/>
-              <stop offset="50%" stop-color="#E7C2FA"/>
-              <stop offset="100%" stop-color="#B97AD9"/>
-            </linearGradient>
-          </defs>
+      <div class="hero-main">
+        <div class="app-icon-wrap" aria-hidden="true">
+          <!-- Logo vetorial oficial do Gerenciador de Páscoa -->
+          <svg viewBox="0 0 108 108" width="74" height="74" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="gp-aura" cx="50%" cy="56%" r="48%">
+                <stop offset="0%" stop-color="#FFD4BD" stop-opacity="0.55"/>
+                <stop offset="70%" stop-color="#FFEAD8" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#FFFBF5" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="gp-pot" x1="0.1" y1="0" x2="0.9" y2="1">
+                <stop offset="0%" stop-color="#FFB18B"/>
+                <stop offset="48%" stop-color="#FF7F4C"/>
+                <stop offset="100%" stop-color="#EE5424"/>
+              </linearGradient>
+              <linearGradient id="gp-hat" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="68%" stop-color="#FFF2F9"/>
+                <stop offset="100%" stop-color="#F6BBE0"/>
+              </linearGradient>
+              <linearGradient id="gp-wood" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFC75F"/>
+                <stop offset="100%" stop-color="#D98316"/>
+              </linearGradient>
+              <linearGradient id="gp-bottle" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#9EF3FF"/>
+                <stop offset="55%" stop-color="#38CCF5"/>
+                <stop offset="100%" stop-color="#1E9CD7"/>
+              </linearGradient>
+              <linearGradient id="gp-rim" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#C88EE8"/>
+                <stop offset="50%" stop-color="#E7C2FA"/>
+                <stop offset="100%" stop-color="#B97AD9"/>
+              </linearGradient>
+            </defs>
 
-          <!-- Fundo creme quente -->
-          <rect width="108" height="108" fill="#FFFBF5"/>
-          <circle cx="54" cy="58" r="46" fill="url(#gp-aura)"/>
+            <rect width="108" height="108" fill="#FFFBF5"/>
+            <circle cx="54" cy="58" r="46" fill="url(#gp-aura)"/>
 
-          <!-- Corações e estrelinhas decorativas -->
-          <g fill="#FF7C4D">
-            <!-- Coração superior esquerdo -->
-            <path d="M36 17 C36 14.5 32.5 13.5 31.5 16 C30.5 13.5 27 14.5 27 17 C27 20 31.5 22.8 31.5 22.8 C31.5 22.8 36 20 36 17 Z" transform="rotate(-12 31.5 18)"/>
-            <!-- Coração lateral esquerdo -->
-            <path d="M18 52 C18 50.2 15.5 49.4 14.8 51.2 C14.1 49.4 11.6 50.2 11.6 52 C11.6 54.2 14.8 56.2 14.8 56.2 C14.8 56.2 18 54.2 18 52 Z" transform="rotate(-16 14.8 53)"/>
-            <!-- Coração lateral direito -->
-            <path d="M97 54 C97 52.2 94.6 51.4 93.9 53.2 C93.2 51.4 90.8 52.2 90.8 54 C90.8 56.2 93.9 58.2 93.9 58.2 C93.9 58.2 97 56.2 97 54 Z" fill="#FF9C78" transform="rotate(14 93.9 55)"/>
-          </g>
-          <g fill="#FF966E">
-            <path d="M22 16 L23.3 18.7 L26 20 L23.3 21.3 L22 24 L20.7 21.3 L18 20 L20.7 18.7 Z"/>
-            <path d="M81 13 L82.3 15.8 L85 17 L82.3 18.2 L81 21 L79.7 18.2 L77 17 L79.7 15.8 Z" fill="#FFB08E"/>
-            <path d="M92 18 L93.2 20.5 L95.8 21.7 L93.2 22.9 L92 25.4 L90.8 22.9 L88.2 21.7 L90.8 20.5 Z" fill="#FF7A49"/>
-            <path d="M16 70 L17.2 72.5 L19.6 73.6 L17.2 74.7 L16 77.2 L14.8 74.7 L12.4 73.6 L14.8 72.5 Z" fill="#FFB496"/>
-            <path d="M91 71 L92 73.2 L94.2 74.2 L92 75.2 L91 77.4 L90 75.2 L87.8 74.2 L90 73.2 Z" fill="#FFA682"/>
-          </g>
-
-          <!-- Utensílios de confeitaria saindo da panela -->
-          <!-- Rolo de massa laranja (esquerda) -->
-          <g transform="rotate(-28 29 39)" stroke="#4A2010" stroke-width="2" stroke-linejoin="round">
-            <rect x="26.5" y="17" width="4.6" height="9" rx="2.3" fill="url(#gp-wood)"/>
-            <rect x="23" y="25" width="11.5" height="27" rx="3.5" fill="#FF864C"/>
-          </g>
-
-          <!-- Garrafinha de calda/glacê azul (extrema esquerda) -->
-          <g transform="rotate(-34 24 49)" stroke="#4A2010" stroke-width="2" stroke-linejoin="round">
-            <rect x="21" y="31" width="6.5" height="5" rx="2.5" fill="#5CE1FF"/>
-            <rect x="18" y="35.5" width="12.5" height="24" rx="4.5" fill="url(#gp-bottle)"/>
-            <rect x="18" y="45" width="12.5" height="7" fill="#C485EC"/>
-            <line x1="21.5" y1="36.5" x2="21.5" y2="44.5" stroke="#FFFFFF" stroke-width="1.3" opacity="0.8"/>
-          </g>
-
-          <!-- Pilão / espátula de madeira dourada -->
-          <g transform="rotate(-17 39 40)" stroke="#4A2010" stroke-width="2" stroke-linejoin="round">
-            <circle cx="38" cy="23" r="4.5" fill="url(#gp-wood)"/>
-            <rect x="35.2" y="26" width="5.6" height="12" rx="2" fill="url(#gp-wood)"/>
-            <rect x="33" y="37" width="10" height="17" rx="3" fill="#E69A1E"/>
-          </g>
-
-          <!-- Batedores (fouets) à direita -->
-          <g stroke="#4A2010" stroke-linecap="round" stroke-linejoin="round">
-            <!-- Fouet traseiro -->
-            <g transform="rotate(26 75 40)">
-              <ellipse cx="75" cy="30" rx="8.5" ry="15" fill="none" stroke="#5A2712" stroke-width="1.8"/>
-              <ellipse cx="75" cy="30" rx="4.8" ry="14.5" fill="none" stroke="#5A2712" stroke-width="1.5"/>
-              <line x1="75" y1="15.5" x2="75" y2="45" stroke="#5A2712" stroke-width="1.3"/>
-              <rect x="70.5" y="43" width="9" height="16" rx="3" fill="url(#gp-wood)" stroke-width="2"/>
+            <g fill="#FF7C4D">
+              <path d="M36 17 C36 14.5 32.5 13.5 31.5 16 C30.5 13.5 27 14.5 27 17 C27 20 31.5 22.8 31.5 22.8 C31.5 22.8 36 20 36 17 Z" transform="rotate(-12 31.5 18)"/>
+              <path d="M18 52 C18 50.2 15.5 49.4 14.8 51.2 C14.1 49.4 11.6 50.2 11.6 52 C11.6 54.2 14.8 56.2 14.8 56.2 C14.8 56.2 18 54.2 18 52 Z" transform="rotate(-16 14.8 53)"/>
+              <path d="M97 54 C97 52.2 94.6 51.4 93.9 53.2 C93.2 51.4 90.8 52.2 90.8 54 C90.8 56.2 93.9 58.2 93.9 58.2 C93.9 58.2 97 56.2 97 54 Z" fill="#FF9C78" transform="rotate(14 93.9 55)"/>
             </g>
-            <!-- Fouet frontal -->
-            <g transform="rotate(44 82 46)">
-              <ellipse cx="82" cy="38" rx="8" ry="14" fill="none" stroke="#4A2010" stroke-width="1.8"/>
-              <ellipse cx="82" cy="38" rx="4.2" ry="13.5" fill="none" stroke="#4A2010" stroke-width="1.4"/>
-              <rect x="78.5" y="50" width="7" height="10" rx="2.5" fill="#46C7F4" stroke-width="1.8"/>
+            <g fill="#FF966E">
+              <path d="M22 16 L23.3 18.7 L26 20 L23.3 21.3 L22 24 L20.7 21.3 L18 20 L20.7 18.7 Z"/>
+              <path d="M81 13 L82.3 15.8 L85 17 L82.3 18.2 L81 21 L79.7 18.2 L77 17 L79.7 15.8 Z" fill="#FFB08E"/>
+              <path d="M92 18 L93.2 20.5 L95.8 21.7 L93.2 22.9 L92 25.4 L90.8 22.9 L88.2 21.7 L90.8 20.5 Z" fill="#FF7A49"/>
+              <path d="M16 70 L17.2 72.5 L19.6 73.6 L17.2 74.7 L16 77.2 L14.8 74.7 L12.4 73.6 L14.8 72.5 Z" fill="#FFB496"/>
+              <path d="M91 71 L92 73.2 L94.2 74.2 L92 75.2 L91 77.4 L90 75.2 L87.8 74.2 L90 73.2 Z" fill="#FFA682"/>
             </g>
-          </g>
 
-          <!-- Chapéu de chef central -->
-          <g stroke="#4A2010" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-            <path d="M44 37 C37 35 36 25 43 21.5 C46 13.5 62 13.5 65 21.5 C73 23.5 74 33.5 67 36.8 L65 47 H44.5 Z" fill="url(#gp-hat)"/>
-            <path d="M47 28 C50 31.5 57 31.5 61 28" fill="none" stroke="#E094C2" stroke-width="1.8"/>
-            <line x1="45.5" y1="42.5" x2="65.2" y2="42.5" stroke="#B6769E" stroke-width="1.4"/>
-          </g>
+            <g transform="rotate(-28 29 39)" stroke="#4A2010" stroke-width="2" stroke-linejoin="round">
+              <rect x="26.5" y="17" width="4.6" height="9" rx="2.3" fill="url(#gp-wood)"/>
+              <rect x="23" y="25" width="11.5" height="27" rx="3.5" fill="#FF864C"/>
+            </g>
 
-          <!-- Cookies e tampinha lilás dentro da panela -->
-          <g stroke="#4A2010" stroke-width="2" stroke-linejoin="round">
-            <!-- Cookie central -->
-            <circle cx="54" cy="49.5" r="9.2" fill="#F2B649"/>
-            <circle cx="50" cy="46.2" r="1.2" fill="#4A2010" stroke="none"/>
-            <circle cx="58" cy="46.2" r="1.2" fill="#4A2010" stroke="none"/>
-            <circle cx="48.8" cy="51.2" r="1.1" fill="#4A2010" stroke="none"/>
-            <circle cx="59.2" cy="51.2" r="1.1" fill="#4A2010" stroke="none"/>
-            <circle cx="54" cy="51" r="2.2" fill="#B52626" stroke="#4A2010" stroke-width="1.1"/>
+            <g transform="rotate(-34 24 49)" stroke="#4A2010" stroke-width="2" stroke-linejoin="round">
+              <rect x="21" y="31" width="6.5" height="5" rx="2.5" fill="#5CE1FF"/>
+              <rect x="18" y="35.5" width="12.5" height="24" rx="4.5" fill="url(#gp-bottle)"/>
+              <rect x="18" y="45" width="12.5" height="7" fill="#C485EC"/>
+              <line x1="21.5" y1="36.5" x2="21.5" y2="44.5" stroke="#FFFFFF" stroke-width="1.3" opacity="0.8"/>
+            </g>
 
-            <!-- Cookie esquerdo -->
-            <circle cx="41.5" cy="56" r="8.2" fill="#F7CA6F"/>
-            <circle cx="38" cy="54" r="1.2" fill="#4A2010" stroke="none"/>
-            <circle cx="43.5" cy="53" r="1.2" fill="#4A2010" stroke="none"/>
-            <circle cx="45.5" cy="57" r="1.1" fill="#4A2010" stroke="none"/>
+            <g transform="rotate(-17 39 40)" stroke="#4A2010" stroke-width="2" stroke-linejoin="round">
+              <circle cx="38" cy="23" r="4.5" fill="url(#gp-wood)"/>
+              <rect x="35.2" y="26" width="5.6" height="12" rx="2" fill="url(#gp-wood)"/>
+              <rect x="33" y="37" width="10" height="17" rx="3" fill="#E69A1E"/>
+            </g>
 
-            <!-- Tampinha lilás inclinada à direita -->
-            <path d="M54 55 C57 50 67 51 71 58 L56 61 Z" fill="#D5A1EF"/>
-            <ellipse cx="64.5" cy="53.2" rx="2.6" ry="2" transform="rotate(24 64.5 53.2)" fill="#E6C3FA"/>
-          </g>
+            <g stroke="#4A2010" stroke-linecap="round" stroke-linejoin="round">
+              <g transform="rotate(26 75 40)">
+                <ellipse cx="75" cy="30" rx="8.5" ry="15" fill="none" stroke="#5A2712" stroke-width="1.8"/>
+                <ellipse cx="75" cy="30" rx="4.8" ry="14.5" fill="none" stroke="#5A2712" stroke-width="1.5"/>
+                <line x1="75" y1="15.5" x2="75" y2="45" stroke="#5A2712" stroke-width="1.3"/>
+                <rect x="70.5" y="43" width="9" height="16" rx="3" fill="url(#gp-wood)" stroke-width="2"/>
+              </g>
+              <g transform="rotate(44 82 46)">
+                <ellipse cx="82" cy="38" rx="8" ry="14" fill="none" stroke="#4A2010" stroke-width="1.8"/>
+                <ellipse cx="82" cy="38" rx="4.2" ry="13.5" fill="none" stroke="#4A2010" stroke-width="1.4"/>
+                <rect x="78.5" y="50" width="7" height="10" rx="2.5" fill="#46C7F4" stroke-width="1.8"/>
+              </g>
+            </g>
 
-          <!-- Sombra macia sob a panela -->
-          <ellipse cx="54" cy="88.5" rx="27" ry="4" fill="#FF8C69" opacity="0.42"/>
+            <g stroke="#4A2010" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M44 37 C37 35 36 25 43 21.5 C46 13.5 62 13.5 65 21.5 C73 23.5 74 33.5 67 36.8 L65 47 H44.5 Z" fill="url(#gp-hat)"/>
+              <path d="M47 28 C50 31.5 57 31.5 61 28" fill="none" stroke="#E094C2" stroke-width="1.8"/>
+              <line x1="45.5" y1="42.5" x2="65.2" y2="42.5" stroke="#B6769E" stroke-width="1.4"/>
+            </g>
 
-          <!-- Alças da panela -->
-          <path d="M26 62 C16.5 60.5 16.5 70.5 27.5 70.5" fill="#FF854F" stroke="#4A2010" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M82 62 C91.5 60.5 91.5 70.5 80.5 70.5" fill="#FF854F" stroke="#4A2010" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <g stroke="#4A2010" stroke-width="2" stroke-linejoin="round">
+              <circle cx="54" cy="49.5" r="9.2" fill="#F2B649"/>
+              <circle cx="50" cy="46.2" r="1.2" fill="#4A2010" stroke="none"/>
+              <circle cx="58" cy="46.2" r="1.2" fill="#4A2010" stroke="none"/>
+              <circle cx="48.8" cy="51.2" r="1.1" fill="#4A2010" stroke="none"/>
+              <circle cx="59.2" cy="51.2" r="1.1" fill="#4A2010" stroke="none"/>
+              <circle cx="54" cy="51" r="2.2" fill="#B52626" stroke="#4A2010" stroke-width="1.1"/>
 
-          <!-- Corpo da panela salmão -->
-          <path d="M25.5 58.5 H82.5 L78.5 79.5 C77 85 70.5 87.8 54 87.8 C37.5 87.8 31 85 29.5 79.5 Z" fill="url(#gp-pot)" stroke="#4A2010" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="41.5" cy="56" r="8.2" fill="#F7CA6F"/>
+              <circle cx="38" cy="54" r="1.2" fill="#4A2010" stroke="none"/>
+              <circle cx="43.5" cy="53" r="1.2" fill="#4A2010" stroke="none"/>
+              <circle cx="45.5" cy="57" r="1.1" fill="#4A2010" stroke="none"/>
 
-          <!-- Borda lilás superior -->
-          <path d="M24 57.8 Q54 64.8 84 57.8 Q85 60.8 82.8 61.8 Q54 68.8 25.2 61.8 Q23 60.8 24 57.8 Z" fill="url(#gp-rim)" stroke="#4A2010" stroke-width="2"/>
+              <path d="M54 55 C57 50 67 51 71 58 L56 61 Z" fill="#D5A1EF"/>
+              <ellipse cx="64.5" cy="53.2" rx="2.6" ry="2" transform="rotate(24 64.5 53.2)" fill="#E6C3FA"/>
+            </g>
 
-          <!-- Brilho branco estilo desenho fofo -->
-          <path d="M35.5 75.5 V67.5 H41.5" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="39" cy="77.2" r="1.5" fill="#FFFFFF"/>
-          <circle cx="39" cy="81.2" r="1.1" fill="#FFFFFF"/>
+            <ellipse cx="54" cy="88.5" rx="27" ry="4" fill="#FF8C69" opacity="0.42"/>
 
-          <!-- Rostinho kawaii da panela -->
-          <ellipse cx="38.5" cy="75.5" rx="3" ry="1.6" fill="#FF5A4E" opacity="0.38"/>
-          <ellipse cx="69.5" cy="75.5" rx="3" ry="1.6" fill="#FF5A4E" opacity="0.38"/>
-          <circle cx="44" cy="72.5" r="3.1" fill="#3B190B"/>
-          <circle cx="43" cy="71.4" r="1" fill="#FFFFFF"/>
-          <circle cx="64" cy="72.5" r="3.1" fill="#3B190B"/>
-          <circle cx="63" cy="71.4" r="1" fill="#FFFFFF"/>
-          <path d="M51.5 73.2 Q54 76.6 56.5 73.2" fill="none" stroke="#3B190B" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M26 62 C16.5 60.5 16.5 70.5 27.5 70.5" fill="#FF854F" stroke="#4A2010" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M82 62 C91.5 60.5 91.5 70.5 80.5 70.5" fill="#FF854F" stroke="#4A2010" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 
-          <!-- Biscoitinhos no rodapé -->
-          <g stroke="#4A2010" stroke-width="1.8" stroke-linejoin="round">
-            <!-- Biscoito esquerda -->
-            <ellipse cx="26.5" cy="86" rx="6.2" ry="4" fill="#F2B249"/>
-            <circle cx="24" cy="81.5" r="3.2" fill="#F9D794"/>
-            <circle cx="26.5" cy="86" r="0.9" fill="#4A2010" stroke="none"/>
-            <circle cx="29" cy="85" r="0.9" fill="#4A2010" stroke="none"/>
+            <path d="M25.5 58.5 H82.5 L78.5 79.5 C77 85 70.5 87.8 54 87.8 C37.5 87.8 31 85 29.5 79.5 Z" fill="url(#gp-pot)" stroke="#4A2010" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M24 57.8 Q54 64.8 84 57.8 Q85 60.8 82.8 61.8 Q54 68.8 25.2 61.8 Q23 60.8 24 57.8 Z" fill="url(#gp-rim)" stroke="#4A2010" stroke-width="2"/>
 
-            <!-- Biscoito flor/estrela direita -->
-            <path d="M81 77.8 C82.8 77.8 83.6 79.8 85.4 80.2 C87.4 80.6 88.4 82.6 87.2 84.4 C86.4 85.6 87.4 87.6 85.8 88.8 C84.2 90 82.4 89 81 89 C79.6 89 77.8 90 76.2 88.8 C74.6 87.6 75.6 85.6 74.8 84.4 C73.6 82.6 74.6 80.6 76.6 80.2 C78.4 79.8 79.2 77.8 81 77.8 Z" fill="#F8D891"/>
-            <circle cx="79.5" cy="84" r="1" fill="#4A2010" stroke="none"/>
-            <circle cx="82.5" cy="84" r="1" fill="#4A2010" stroke="none"/>
-          </g>
-        </svg>
+            <path d="M35.5 75.5 V67.5 H41.5" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="39" cy="77.2" r="1.5" fill="#FFFFFF"/>
+            <circle cx="39" cy="81.2" r="1.1" fill="#FFFFFF"/>
+
+            <ellipse cx="38.5" cy="75.5" rx="3" ry="1.6" fill="#FF5A4E" opacity="0.38"/>
+            <ellipse cx="69.5" cy="75.5" rx="3" ry="1.6" fill="#FF5A4E" opacity="0.38"/>
+            <circle cx="44" cy="72.5" r="3.1" fill="#3B190B"/>
+            <circle cx="43" cy="71.4" r="1" fill="#FFFFFF"/>
+            <circle cx="64" cy="72.5" r="3.1" fill="#3B190B"/>
+            <circle cx="63" cy="71.4" r="1" fill="#FFFFFF"/>
+            <path d="M51.5 73.2 Q54 76.6 56.5 73.2" fill="none" stroke="#3B190B" stroke-width="2.2" stroke-linecap="round"/>
+
+            <g stroke="#4A2010" stroke-width="1.8" stroke-linejoin="round">
+              <ellipse cx="26.5" cy="86" rx="6.2" ry="4" fill="#F2B249"/>
+              <circle cx="24" cy="81.5" r="3.2" fill="#F9D794"/>
+              <circle cx="26.5" cy="86" r="0.9" fill="#4A2010" stroke="none"/>
+              <circle cx="29" cy="85" r="0.9" fill="#4A2010" stroke="none"/>
+
+              <path d="M81 77.8 C82.8 77.8 83.6 79.8 85.4 80.2 C87.4 80.6 88.4 82.6 87.2 84.4 C86.4 85.6 87.4 87.6 85.8 88.8 C84.2 90 82.4 89 81 89 C79.6 89 77.8 90 76.2 88.8 C74.6 87.6 75.6 85.6 74.8 84.4 C73.6 82.6 74.6 80.6 76.6 80.2 C78.4 79.8 79.2 77.8 81 77.8 Z" fill="#F8D891"/>
+              <circle cx="79.5" cy="84" r="1" fill="#4A2010" stroke="none"/>
+              <circle cx="82.5" cy="84" r="1" fill="#4A2010" stroke="none"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h1>Política de Privacidade</h1>
+          <p>
+            Transparência total sobre como o aplicativo <strong>Gerenciador de Páscoa</strong> cuida das suas
+            encomendas, do seu catálogo, da sua conta e das suas preferências com segurança e respeito à sua privacidade.
+          </p>
+          <div class="trust-pills">
+            <span class="pill">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+              </svg>
+              Uso Offline ou Nuvem
+            </span>
+            <span class="pill">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              Criptografia Firebase / HTTPS
+            </span>
+            <span class="pill">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+              Sem Venda de Dados (LGPD)
+            </span>
+          </div>
+        </div>
       </div>
-      <h1>Política de Privacidade</h1>
-      <p>
-        Transparência total sobre como o aplicativo <strong>Gerenciador de Páscoa</strong> cuida das suas
-        encomendas, do seu catálogo, da sua conta e das suas preferências com segurança e respeito à sua privacidade.
-      </p>
-      <div class="trust-pills">
-        <span class="pill">📴 Uso Offline ou Nuvem</span>
-        <span class="pill">🔒 Criptografia Firebase / HTTPS</span>
-        <span class="pill">🚫 Sem Venda de Dados</span>
-        <span class="pill">🛡️ Conformidade LGPD</span>
-      </div>
-      <div class="meta-bar">
-        <span>Desenvolvedor: <strong>Rafael Sales Lins</strong></span>
-        <span class="meta-sep" aria-hidden="true">&bull;</span>
-        <span>Versão: <strong>3.0.0</strong></span>
-        <span class="meta-sep" aria-hidden="true">&bull;</span>
-        <span>Atualizado em <strong>Novembro de 2026</strong></span>
+
+      <div class="hero-meta-box">
+        <div><strong>Desenvolvedor:</strong> Rafael Sales Lins</div>
+        <div><strong>Versão:</strong> 3.0.0</div>
+        <div><strong>Atualizado em:</strong> Novembro de 2026</div>
       </div>
     </div>
     <div class="hero-curve-edge" aria-hidden="true">
@@ -1003,14 +1313,72 @@
         <path d="M0,18 C360,42 1080,42 1440,18 L1440,40 L0,40 Z" fill="var(--bg)"/>
       </svg>
     </div>
-  </header>
+  </section>
 
-  <main class="container">
-    <div class="stack">
+  <!-- Navegação rápida fixa para telas menores -->
+  <nav class="mobile-toc" aria-label="Navegação rápida entre seções">
+    <div class="mobile-toc-scroll" id="mobileToc">
+      <a href="#coleta-login" class="active">1. Coleta e Login</a>
+      <a href="#permissoes">2. Permissões</a>
+      <a href="#publicidade">3. Anúncios</a>
+      <a href="#seguranca-backup">4. Segurança e Backup</a>
+      <a href="#assinaturas">5. Assinaturas Pro</a>
+      <a href="#pagamentos-terceiros">6. Pix e Links</a>
+      <a href="#exclusao-lgpd">7. Exclusão e LGPD</a>
+      <a href="#menores">8. Menores</a>
+      <a href="#alteracoes">9. Alterações</a>
+      <a href="#contato">10. Contato (LGPD)</a>
+    </div>
+  </nav>
+
+  <main class="page-layout">
+    <!-- Sidebar fixa no desktop -->
+    <aside class="sidebar" aria-label="Índice lateral da política">
+      <div class="sidebar-panel">
+        <p class="sidebar-eyebrow">Nesta página</p>
+        <nav class="sidebar-nav" id="sidebarNav">
+          <a href="#coleta-login" class="active">1. Coleta e Login</a>
+          <a href="#permissoes">2. Permissões</a>
+          <a href="#publicidade">3. Anúncios e Cookies</a>
+          <a href="#seguranca-backup">4. Segurança e Backup</a>
+          <a href="#assinaturas">5. Assinaturas Pro</a>
+          <a href="#pagamentos-terceiros">6. Pix e Links Externos</a>
+          <a href="#exclusao-lgpd">7. Exclusão e LGPD</a>
+          <a href="#menores">8. Menores de Idade</a>
+          <a href="#alteracoes">9. Alterações</a>
+          <a href="#contato">10. Contato (LGPD)</a>
+        </nav>
+        <div class="sidebar-top-link">
+          <a href="#topo">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m18 15-6-6-6 6"/>
+            </svg>
+            Voltar ao topo
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-trust">
+        <div class="sidebar-trust-title">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+          Privacidade Garantida
+        </div>
+        Use offline ou sincronize na nuvem com criptografia. Nunca vendemos seus dados e você pode excluir sua conta a qualquer momento.
+      </div>
+    </aside>
+
+    <!-- Conteúdo editorial -->
+    <article class="editorial-content">
       <div class="summary-card">
-        <div class="summary-icon" aria-hidden="true">🛡️</div>
+        <div class="summary-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
         <div>
-          <strong class="summary-title">Resumo de Privacidade: transparência e controle total dos seus dados</strong>
+          <strong class="summary-title">Resumo direto: transparência e controle total dos seus dados</strong>
           <p>
             Esta política descreve como o aplicativo <strong>Gerenciador de Páscoa</strong> lida com as suas informações.
             Você pode usar o app de forma <strong>offline</strong> ou ativar o login Google para sincronizar encomendas,
@@ -1020,253 +1388,306 @@
         </div>
       </div>
 
-      <section class="m3-card toc-card" aria-label="Navegação rápida">
-        <p class="section-eyebrow">Navegação rápida</p>
-        <nav class="toc-grid">
-          <a href="#coleta-login">1. Coleta e Login</a>
-          <a href="#permissoes">2. Permissões</a>
-          <a href="#publicidade">3. Anúncios e Cookies</a>
-          <a href="#seguranca-backup">4. Segurança e Backup</a>
-          <a href="#assinaturas">5. Assinaturas Pro</a>
-          <a href="#pagamentos-terceiros">6. Pix e Links Externos</a>
-          <a href="#exclusao-lgpd">7. Exclusão e LGPD</a>
-          <a href="#menores">8. Menores de Idade</a>
-          <a href="#alteracoes">9. Alterações</a>
-          <a href="#contato">10. Contato e Suporte</a>
-        </nav>
+      <section id="coleta-login" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h2>1. Coleta de Informações e Login</h2>
+        </div>
+        <p>
+          O <strong>Gerenciador de Páscoa</strong> não exige a coleta de dados pessoais identificáveis para o uso
+          offline básico. No entanto, utiliza recursos opcionais e serviços de terceiros consolidados para viabilizar
+          backup em nuvem, estabilidade e monetização:
+        </p>
+        <ul class="feature-list">
+          <li>
+            <strong>Autenticação do Google (Credential Manager / Firebase Auth):</strong> Opcionalmente, ao entrar com sua conta Google para sincronização em nuvem, o aplicativo acessa apenas seu <strong>nome, endereço de e-mail e foto de perfil pública</strong> para identificar sua conta. <strong>Não temos acesso à sua senha.</strong>
+          </li>
+          <li class="accent-amber">
+            <strong>Sessão Anônima Local:</strong> Caso opte por usar o app sem vincular sua conta Google, um identificador temporário anônimo mantém seu catálogo e encomendas operando normalmente. Ao vincular sua conta Google depois, seus dados locais são migrados com segurança.
+          </li>
+          <li class="accent-purple">
+            <strong>Dados de Gestão da Confeitaria:</strong> Encomendas, nomes/contatos de clientes inseridos por você, catálogo de produtos, sabores, adicionais, endereço de retirada e chaves cadastradas na Carteira Pix são utilizados exclusivamente para gerar seus recibos, PDFs e relatórios de produção.
+          </li>
+          <li class="accent-green">
+            <strong>Google Play Services e Google AdMob:</strong> Utilizados respectivamente para o funcionamento básico no ecossistema Android e para exibição de anúncios na versão gratuita.
+          </li>
+        </ul>
       </section>
 
-      <article class="m3-card">
-        <section id="coleta-login" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge" aria-hidden="true">📋</div>
-            <h2>1. Coleta de Informações e Login</h2>
+      <section id="permissoes" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge amber" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
           </div>
-          <p>
-            O <strong>Gerenciador de Páscoa</strong> não exige a coleta de dados pessoais identificáveis para o uso
-            offline básico. No entanto, utiliza recursos opcionais e serviços de terceiros consolidados para viabilizar
-            backup em nuvem, estabilidade e monetização:
-          </p>
-          <ul class="feature-list">
-            <li>
-              <strong>Autenticação do Google (Credential Manager / Firebase Auth):</strong> Opcionalmente, ao entrar com sua conta Google para sincronização em nuvem, o aplicativo acessa apenas seu <strong>nome, endereço de e-mail e foto de perfil pública</strong> para identificar sua conta. <strong>Não temos acesso à sua senha.</strong>
-            </li>
-            <li class="accent-amber">
-              <strong>Sessão Anônima Local:</strong> Caso opte por usar o app sem vincular sua conta Google, um identificador temporário anônimo mantém seu catálogo e encomendas operando normalmente. Ao vincular sua conta Google depois, seus dados locais são migrados com segurança.
-            </li>
-            <li class="accent-purple">
-              <strong>Dados de Gestão da Confeitaria:</strong> Encomendas, nomes/contatos de clientes inseridos por você, catálogo de produtos, sabores, adicionais, endereço de retirada e chaves cadastradas na Carteira Pix são utilizados exclusivamente para gerar seus recibos, PDFs e relatórios de produção.
-            </li>
-            <li class="accent-green">
-              <strong>Google Play Services e Google AdMob:</strong> Utilizados respectivamente para o funcionamento básico no ecossistema Android e para exibição de anúncios na versão gratuita.
-            </li>
-          </ul>
-        </section>
+          <h2>2. Permissões de Dispositivo</h2>
+        </div>
+        <p>
+          Solicitamos apenas as permissões estritamente necessárias do sistema Android para entregar os recursos do aplicativo com confiabilidade:
+        </p>
+        <div class="info-grid">
+          <div class="info-tile">
+            <span class="label">Acesso à Internet</span>
+            <span class="value">
+              <code>INTERNET</code><br />
+              Necessária para sincronização em nuvem (Firebase), validação de assinaturas, carregamento de foto de perfil e exibição de anúncios na versão gratuita.
+            </span>
+          </div>
+          <div class="info-tile">
+            <span class="label">Notificações de Encomendas</span>
+            <span class="value">
+              <code>POST_NOTIFICATIONS</code> e <code>SCHEDULE_EXACT_ALARM</code><br />
+              Permitem disparar lembretes pontuais no horário configurado por você para datas de entrega e retirada de pedidos.
+            </span>
+          </div>
+          <div class="info-tile">
+            <span class="label">Reagendamento de Alertas</span>
+            <span class="value">
+              <code>RECEIVE_BOOT_COMPLETED</code> e <code>WAKE_LOCK</code><br />
+              Garantem que seus lembretes de encomendas continuem programados automaticamente mesmo após reiniciar o celular.
+            </span>
+          </div>
+          <div class="info-tile">
+            <span class="label">Sincronização Segura</span>
+            <span class="value">
+              <code>FOREGROUND_SERVICE</code> e <code>FOREGROUND_SERVICE_DATA_SYNC</code><br />
+              Permitem concluir tarefas de sincronização e backup de dados em andamento sem interrupções bruscas do sistema.
+            </span>
+          </div>
+          <div class="info-tile">
+            <span class="label">Exportação em Android Antigo</span>
+            <span class="value">
+              <code>WRITE_EXTERNAL_STORAGE</code> (somente Android 9 ou inferior)<br />
+              Utilizada em aparelhos legados para salvar recibos em PDF e arquivos de backup local. Em versões recentes, usa-se o seletor nativo seguro do Android.
+            </span>
+          </div>
+        </div>
+      </section>
 
-        <section id="permissoes" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge amber" aria-hidden="true">⚙️</div>
-            <h2>2. Permissões de Dispositivo</h2>
+      <section id="publicidade" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge purple" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+            </svg>
           </div>
-          <p>
-            Solicitamos apenas as permissões estritamente necessárias do sistema Android para entregar os recursos do aplicativo com confiabilidade:
-          </p>
-          <div class="info-grid">
-            <div class="info-tile">
-              <span class="label">Acesso à Internet</span>
-              <span class="value">
-                <code>INTERNET</code><br />
-                Necessária para sincronização em nuvem (Firebase), validação de assinaturas, carregamento de foto de perfil e exibição de anúncios na versão gratuita.
-              </span>
-            </div>
-            <div class="info-tile">
-              <span class="label">Notificações de Encomendas</span>
-              <span class="value">
-                <code>POST_NOTIFICATIONS</code> e <code>SCHEDULE_EXACT_ALARM</code><br />
-                Permitem disparar lembretes pontuais no horário configurado por você para datas de entrega e retirada de pedidos.
-              </span>
-            </div>
-            <div class="info-tile">
-              <span class="label">Reagendamento de Alertas</span>
-              <span class="value">
-                <code>RECEIVE_BOOT_COMPLETED</code> e <code>WAKE_LOCK</code><br />
-                Garantem que seus lembretes de encomendas continuem programados automaticamente mesmo após reiniciar o celular.
-              </span>
-            </div>
-            <div class="info-tile">
-              <span class="label">Sincronização Segura</span>
-              <span class="value">
-                <code>FOREGROUND_SERVICE</code> e <code>FOREGROUND_SERVICE_DATA_SYNC</code><br />
-                Permitem concluir tarefas de sincronização e backup de dados em andamento sem interrupções bruscas do sistema.
-              </span>
-            </div>
-            <div class="info-tile">
-              <span class="label">Exportação em Android Antigo</span>
-              <span class="value">
-                <code>WRITE_EXTERNAL_STORAGE</code> (somente Android 9 ou inferior)<br />
-                Utilizada em aparelhos legados para salvar recibos em PDF e arquivos de backup local. Em versões recentes, usa-se o seletor nativo seguro do Android.
-              </span>
-            </div>
-          </div>
-        </section>
+          <h2>3. Publicidade, Cookies e Provedores de Serviços</h2>
+        </div>
+        <p>
+          Na versão gratuita, o aplicativo exibe anúncios por meio da plataforma <strong>Google AdMob</strong> (incluindo anúncios intersticiais e anúncios premiados opcionais para desbloqueio temporário de recursos):
+        </p>
+        <ul>
+          <li><strong>Identificador de Publicidade:</strong> O Google AdMob e prestadores de serviços parceiros podem coletar o seu ID de publicidade (<code>AD_ID</code>), cookies ou tecnologias semelhantes para exibir anúncios relevantes, mensurar desempenho e prevenir fraudes.</li>
+          <li><strong>Experiência sem Anúncios:</strong> Assinantes do plano <strong>Confeiteiro Pro</strong> desfrutam de uma experiência totalmente livre de anúncios.</li>
+          <li><strong>Controle pelo Usuário:</strong> Você pode redefinir ou desativar a personalização de anúncios nas configurações de privacidade do seu aparelho Android. Para mais detalhes, consulte a <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Política de Privacidade e Anúncios do Google</a>.</li>
+        </ul>
+      </section>
 
-        <section id="publicidade" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge purple" aria-hidden="true">📣</div>
-            <h2>3. Publicidade, Cookies e Provedores de Serviços</h2>
+      <section id="seguranca-backup" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge green" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
           </div>
-          <p>
-            Na versão gratuita, o aplicativo exibe anúncios por meio da plataforma <strong>Google AdMob</strong> (incluindo anúncios intersticiais e anúncios premiados opcionais para desbloqueio temporário de recursos):
-          </p>
-          <ul>
-            <li><strong>Identificador de Publicidade:</strong> O Google AdMob e prestadores de serviços parceiros podem coletar o seu ID de publicidade (<code>AD_ID</code>), cookies ou tecnologias semelhantes para exibir anúncios relevantes, mensurar desempenho e prevenir fraudes.</li>
-            <li><strong>Experiência sem Anúncios:</strong> Assinantes do plano <strong>Confeiteiro Pro</strong> desfrutam de uma experiência totalmente livre de anúncios.</li>
-            <li><strong>Controle pelo Usuário:</strong> Você pode redefinir ou desativar a personalização de anúncios nas configurações de privacidade do seu aparelho Android. Para mais detalhes, consulte a <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Política de Privacidade e Anúncios do Google</a>.</li>
-          </ul>
-        </section>
+          <h2>4. Segurança, Armazenamento e Backup</h2>
+        </div>
+        <p>
+          Os dados inseridos no aplicativo são tratados com medidas comercialmente aceitáveis de proteção. No uso offline, seus registros ficam armazenados localmente no banco de dados protegido do dispositivo; ao ativar o login Google, os dados são sincronizados com criptografia em trânsito (HTTPS/TLS) e em repouso nos servidores do <strong>Google Firebase (Cloud Firestore)</strong>.
+        </p>
 
-        <section id="seguranca-backup" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge green" aria-hidden="true">🔒</div>
-            <h2>4. Segurança, Armazenamento e Backup</h2>
-          </div>
-          <p>
-            Os dados inseridos no aplicativo são tratados com medidas comercialmente aceitáveis de proteção. No uso offline, seus registros ficam armazenados localmente no banco de dados protegido do dispositivo; ao ativar o login Google, os dados são sincronizados com criptografia em trânsito (HTTPS/TLS) e em repouso nos servidores do <strong>Google Firebase (Cloud Firestore)</strong>.
-          </p>
+        <h3>4.1. Backup e Armazenamento Local (<code>.json</code>)</h3>
+        <p>
+          O aplicativo disponibiliza uma ferramenta de <strong>Backup e Restauração</strong> para que você salve e transfira seus dados (Encomendas, Catálogo e Configurações locais) de forma totalmente autônoma:
+        </p>
+        <ul class="feature-list">
+          <li>
+            <strong>Armazenamento e Transferência Local:</strong> O arquivo de backup gerado é empacotado localmente no formato <code>.json</code> por meio do sistema nativo do Android (<em>Storage Access Framework</em>). O aplicativo não possui servidores próprios para esse arquivo e não armazena, intercepta, lê ou coleta nenhuma informação contida nesses backups offline.
+          </li>
+          <li class="accent-amber">
+            <strong>Controle do Usuário:</strong> O destino final do arquivo de backup (seja na pasta física de <em>Downloads</em> do dispositivo ou em serviços de nuvem de terceiros, como o Google Drive) é de escolha exclusiva e gerenciado inteiramente por você no momento da exportação.
+          </li>
+          <li class="accent-purple">
+            <strong>Isenção de Responsabilidade sobre Serviços de Terceiros:</strong> Caso decida armazenar seu arquivo de backup em serviços de nuvem externos (como o Google Drive), o tratamento desses dados passará a seguir os Termos de Serviço e as Políticas de Privacidade do respectivo provedor, não tendo o aplicativo qualquer vínculo ou controle sobre esse armazenamento.
+          </li>
+        </ul>
 
-          <h3>4.1. Backup e Armazenamento Local (<code>.json</code>)</h3>
-          <p>
-            O aplicativo disponibiliza uma ferramenta de <strong>Backup e Restauração</strong> para que você salve e transfira seus dados (Encomendas, Catálogo e Configurações locais) de forma totalmente autônoma:
-          </p>
-          <ul class="feature-list">
-            <li>
-              <strong>Armazenamento e Transferência Local:</strong> O arquivo de backup gerado é empacotado localmente no formato <code>.json</code> por meio do sistema nativo do Android (<em>Storage Access Framework</em>). O aplicativo não possui servidores próprios para esse arquivo e não armazena, intercepta, lê ou coleta nenhuma informação contida nesses backups offline.
-            </li>
-            <li class="accent-amber">
-              <strong>Controle do Usuário:</strong> O destino final do arquivo de backup (seja na pasta física de <em>Downloads</em> do dispositivo ou em serviços de nuvem de terceiros, como o Google Drive) é de escolha exclusiva e gerenciado inteiramente por você no momento da exportação.
-            </li>
-            <li class="accent-purple">
-              <strong>Isenção de Responsabilidade sobre Serviços de Terceiros:</strong> Caso decida armazenar seu arquivo de backup em serviços de nuvem externos (como o Google Drive), o tratamento desses dados passará a seguir os Termos de Serviço e as Políticas de Privacidade do respectivo provedor, não tendo o aplicativo qualquer vínculo ou controle sobre esse armazenamento.
-            </li>
-          </ul>
+        <div class="callout-box">
+          <strong>Compromisso de Privacidade:</strong> O Gerenciador de Páscoa <strong>NÃO vende</strong>, <strong>NÃO aluga</strong> e <strong>NÃO compartilha</strong> sua lista de clientes, encomendas ou informações pessoais com terceiros para fins comerciais ou marketing.
+        </div>
 
-          <div class="callout-box">
-            <strong>Compromisso de Privacidade:</strong> O Gerenciador de Páscoa <strong>NÃO vende</strong>, <strong>NÃO aluga</strong> e <strong>NÃO compartilha</strong> sua lista de clientes, encomendas ou informações pessoais com terceiros para fins comerciais ou marketing.
+        <details class="tech-details">
+          <summary>
+            <span>Resumo técnico de armazenamento e integração</span>
+            <svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </summary>
+          <div class="tech-details-body">
+            <div>• <strong>Banco de dados local:</strong> Armazenamento privado no dispositivo via Android Room (SQLite), acessível apenas pelo aplicativo.</div>
+            <div>• <strong>Nuvem opcional:</strong> Autenticação via Google Credential Manager / Firebase Auth e sincronização criptografada (HTTPS/TLS) no Cloud Firestore.</div>
+            <div>• <strong>Backup portátil:</strong> Exportação e importação em arquivo <code>.json</code> via <em>Storage Access Framework</em> nativo do Android.</div>
+            <div>• <strong>Compartilhamento de PDFs:</strong> Envio temporário seguro via <code>FileProvider</code> apenas quando acionado por você.</div>
           </div>
-        </section>
+        </details>
+      </section>
 
-        <section id="assinaturas" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge amber" aria-hidden="true">⭐</div>
-            <h2>5. Assinaturas e Recursos Premium (Confeiteiro Pro)</h2>
+      <section id="assinaturas" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge amber" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
           </div>
-          <p>
-            O Gerenciador de Páscoa oferece planos de assinatura <strong>Confeiteiro Pro</strong> (Mensal, Trimestral e Anual) para desbloquear pedidos ilimitados, geração de PDFs ilimitada e navegação sem anúncios:
-          </p>
-          <ul>
-            <li><strong>Processamento Exclusivo via Google Play:</strong> Todas as transações são processadas exclusivamente pelo <strong>Google Play Billing</strong>. O aplicativo <strong>não coleta, processa nem armazena</strong> números de cartão de crédito ou dados bancários.</li>
-            <li><strong>Validação de Assinatura:</strong> Utilizamos o <strong>RevenueCat</strong> integrado à Google Play Store exclusivamente para receber o status da sua assinatura (ativa, renovada ou cancelada) e liberar automaticamente os recursos Pro na sua conta.</li>
-          </ul>
-        </section>
+          <h2>5. Assinaturas e Recursos Premium (Confeiteiro Pro)</h2>
+        </div>
+        <p>
+          O Gerenciador de Páscoa oferece planos de assinatura <strong>Confeiteiro Pro</strong> (Mensal, Trimestral e Anual) para desbloquear pedidos ilimitados, geração de PDFs ilimitada e navegação sem anúncios:
+        </p>
+        <ul>
+          <li><strong>Processamento Exclusivo via Google Play:</strong> Todas as transações são processadas exclusivamente pelo <strong>Google Play Billing</strong>. O aplicativo <strong>não coleta, processa nem armazena</strong> números de cartão de crédito ou dados bancários.</li>
+          <li><strong>Validação de Assinatura:</strong> Utilizamos o <strong>RevenueCat</strong> integrado à Google Play Store exclusivamente para receber o status da sua assinatura (ativa, renovada ou cancelada) e liberar automaticamente os recursos Pro na sua conta.</li>
+        </ul>
+      </section>
 
-        <section id="pagamentos-terceiros" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge" aria-hidden="true">💳</div>
-            <h2>6. Carteira Pix e Links de Pagamento de Terceiros</h2>
+      <section id="pagamentos-terceiros" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+            </svg>
           </div>
-          <p>
-            Para agilizar suas vendas, o aplicativo permite cadastrar suas chaves na <strong>Carteira Pix</strong> e incluir links de pagamento externos (como Mercado Pago, PicPay e similares) nos recibos compartilhados com seus clientes:
-          </p>
-          <ul>
-            <li><strong>Sem Intermediação Financeira:</strong> O Gerenciador de Páscoa <strong>não é um intermediador financeiro</strong> e não movimenta valores. Apenas exibimos a chave Pix ou o link configurado por você no resumo do pedido.</li>
-            <li><strong>Responsabilidade da Plataforma Escolhida:</strong> A segurança, validação e processamento de qualquer transação financeira são de responsabilidade exclusiva do banco ou plataforma de pagamento escolhida por você e pelo seu cliente.</li>
-          </ul>
-        </section>
+          <h2>6. Carteira Pix e Links de Pagamento de Terceiros</h2>
+        </div>
+        <p>
+          Para agilizar suas vendas, o aplicativo permite cadastrar suas chaves na <strong>Carteira Pix</strong> e incluir links de pagamento externos (como Mercado Pago, PicPay e similares) nos recibos compartilhados com seus clientes:
+        </p>
+        <ul>
+          <li><strong>Sem Intermediação Financeira:</strong> O Gerenciador de Páscoa <strong>não é um intermediador financeiro</strong> e não movimenta valores. Apenas exibimos a chave Pix ou o link configurado por você no resumo do pedido.</li>
+          <li><strong>Responsabilidade da Plataforma Escolhida:</strong> A segurança, validação e processamento de qualquer transação financeira são de responsabilidade exclusiva do banco ou plataforma de pagamento escolhida por você e pelo seu cliente.</li>
+        </ul>
+      </section>
 
-        <section id="exclusao-lgpd" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge green" aria-hidden="true">🗑️</div>
-            <h2>7. Exclusão de Dados e Direitos (LGPD)</h2>
+      <section id="exclusao-lgpd" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge green" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+            </svg>
           </div>
-          <p>
-            Em conformidade com a <strong>Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018)</strong>, você tem controle total sobre seus dados e pode solicitar acesso, correção ou exclusão definitiva a qualquer momento:
-          </p>
-          <ul>
-            <li><strong>Exclusão imediata pelo aplicativo:</strong> Se estiver conectado com sua conta Google, acesse <em>Configurações &gt; Suporte &gt; Excluir Conta e Dados</em>. Essa ação remove de forma irreversível seus produtos, sabores, encomendas, dados da loja na nuvem (Firestore) e sua conta no Firebase Authentication.</li>
-            <li><strong>Exclusão de dados locais:</strong> Para apagar dados mantidos apenas offline no aparelho, basta limpar os dados do app em <em>Configurações do Android &gt; Aplicativos &gt; Gerenciador de Páscoa &gt; Armazenamento &gt; Limpar dados</em> ou desinstalar o aplicativo.</li>
-            <li><strong>Solicitação por e-mail:</strong> Você também pode solicitar a exclusão permanente da sua conta e dados sincronizados enviando um e-mail a partir da conta cadastrada para <a href="mailto:suportelinsrafa@gmail.com?subject=%5BGerenciador%20de%20P%C3%A1scoa%5D%20Solicita%C3%A7%C3%A3o%20de%20Exclus%C3%A3o%20de%20Conta%20e%20Dados&amp;body=Ol%C3%A1%2C%20suporte%20do%20Gerenciador%20de%20P%C3%A1scoa!%0A%0AGostaria%20de%20solicitar%20a%20exclus%C3%A3o%20permanente%20da%20minha%20conta%20e%20de%20todos%20os%20meus%20dados%20sincronizados.%0A%0A---%20Informa%C3%A7%C3%B5es%20do%20Aplicativo%20---%0AAplicativo%3A%20Gerenciador%20de%20P%C3%A1scoa%20(Android)%0AE-mail%20da%20Conta%20no%20App%3A%20%0A---------------------------------">suportelinsrafa@gmail.com</a>.</li>
-          </ul>
-          <p class="muted">
-            Observação: assinaturas recorrentes ativas do plano Confeiteiro Pro devem ser canceladas diretamente na Google Play Store para interromper cobranças futuras. Backups locais (<code>.json</code>) exportados por você permanecem sob sua guarda no local onde foram salvos.
-          </p>
-        </section>
+          <h2>7. Exclusão de Dados e Direitos (LGPD)</h2>
+        </div>
+        <p>
+          Em conformidade com a <strong>Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018)</strong>, você tem controle total sobre seus dados e pode solicitar acesso, correção ou exclusão definitiva a qualquer momento:
+        </p>
+        <ul>
+          <li><strong>Exclusão imediata pelo aplicativo:</strong> Se estiver conectado com sua conta Google, acesse <em>Configurações &gt; Suporte &gt; Excluir Conta e Dados</em>. Essa ação remove de forma irreversível seus produtos, sabores, encomendas, dados da loja na nuvem (Firestore) e sua conta no Firebase Authentication.</li>
+          <li><strong>Exclusão de dados locais:</strong> Para apagar dados mantidos apenas offline no aparelho, basta limpar os dados do app em <em>Configurações do Android &gt; Aplicativos &gt; Gerenciador de Páscoa &gt; Armazenamento &gt; Limpar dados</em> ou desinstalar o aplicativo.</li>
+          <li><strong>Solicitação por e-mail:</strong> Você também pode solicitar a exclusão permanente da sua conta e dados sincronizados enviando um e-mail a partir da conta cadastrada para <a href="mailto:suportelinsrafa@gmail.com?subject=%5BGerenciador%20de%20P%C3%A1scoa%5D%20Solicita%C3%A7%C3%A3o%20de%20Exclus%C3%A3o%20de%20Conta%20e%20Dados&amp;body=Ol%C3%A1%2C%20suporte%20do%20Gerenciador%20de%20P%C3%A1scoa!%0A%0AGostaria%20de%20solicitar%20a%20exclus%C3%A3o%20permanente%20da%20minha%20conta%20e%20de%20todos%20os%20meus%20dados%20sincronizados.%0A%0A---%20Informa%C3%A7%C3%B5es%20do%20Aplicativo%20---%0AAplicativo%3A%20Gerenciador%20de%20P%C3%A1scoa%20(Android)%0AE-mail%20da%20Conta%20no%20App%3A%20%0A---------------------------------">suportelinsrafa@gmail.com</a>.</li>
+        </ul>
+        <p class="muted">
+          Observação: assinaturas recorrentes ativas do plano Confeiteiro Pro devem ser canceladas diretamente na Google Play Store para interromper cobranças futuras. Backups locais (<code>.json</code>) exportados por você permanecem sob sua guarda no local onde foram salvos.
+        </p>
+      </section>
 
-        <section id="menores" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge purple" aria-hidden="true">👨‍👩‍👧</div>
-            <h2>8. Classificação Indicativa e Menores de Idade</h2>
+      <section id="menores" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge purple" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
           </div>
-          <p>
-            O <strong>Gerenciador de Páscoa</strong> é uma ferramenta de gestão voltada ao público geral a partir de 13 anos e não coleta intencionalmente dados pessoais de crianças menores de 13 anos. Caso acredite que uma criança forneceu dados sem o consentimento dos responsáveis legais, entre em contato pelo suporte para providenciarmos a remoção imediata.
-          </p>
-        </section>
+          <h2>8. Classificação Indicativa e Menores de Idade</h2>
+        </div>
+        <p>
+          O <strong>Gerenciador de Páscoa</strong> é uma ferramenta de gestão voltada ao público geral a partir de 13 anos e não coleta intencionalmente dados pessoais de crianças menores de 13 anos. Caso acredite que uma criança forneceu dados sem o consentimento dos responsáveis legais, entre em contato pelo suporte para providenciarmos a remoção imediata.
+        </p>
+      </section>
 
-        <section id="alteracoes" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge amber" aria-hidden="true">📝</div>
-            <h2>9. Alterações nesta Política</h2>
+      <section id="alteracoes" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge amber" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
           </div>
-          <p>
-            Podemos atualizar esta Política de Privacidade periodicamente para refletir melhorias no aplicativo ou adequações a novas normas legais. Recomendamos que você revise esta página de tempos em tempos. A versão vigente estará sempre disponível aqui, com a data de atualização indicada no topo.
-          </p>
-        </section>
+          <h2>9. Alterações nesta Política</h2>
+        </div>
+        <p>
+          Podemos atualizar esta Política de Privacidade periodicamente para refletir melhorias no aplicativo ou adequações a novas normas legais. Recomendamos que você revise esta página de tempos em tempos. A versão vigente estará sempre disponível aqui, com a data de atualização indicada no topo.
+        </p>
+      </section>
 
-        <section id="contato" class="policy-section">
-          <div class="sec-head">
-            <div class="sec-badge" aria-hidden="true">✉️</div>
-            <h2>10. Contato e Suporte Oficial</h2>
+      <section id="contato" class="policy-section">
+        <div class="sec-head">
+          <div class="sec-badge green" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
           </div>
-          <p>
-            Se você tiver dúvidas sobre esta Política de Privacidade, solicitações relacionadas à LGPD ou precisar de ajuda com o <strong>Gerenciador de Páscoa</strong>, fale diretamente com o nosso suporte:
+          <h2>10. Contato e Suporte Oficial (LGPD)</h2>
+        </div>
+        <p>
+          Se você tiver dúvidas sobre esta Política de Privacidade, solicitações relacionadas à LGPD ou precisar de ajuda com o <strong>Gerenciador de Páscoa</strong>, fale diretamente com o nosso suporte:
+        </p>
+        <div class="contact-card">
+          <p><strong>Aplicativo:</strong> Gerenciador de Páscoa (Android — Versão 3.0.0)</p>
+          <p><strong>Desenvolvedor / Encarregado:</strong> Rafael Sales Lins</p>
+          <p><strong>Localização:</strong> Brasil</p>
+          <p><strong>GitHub:</strong> <a href="https://github.com/rafaelblack92-design" target="_blank" rel="noopener noreferrer">github.com/rafaelblack92-design</a></p>
+          <div class="contact-actions">
+            <a class="btn-email" href="mailto:suportelinsrafa@gmail.com?subject=Suporte%20do%20Gerenciador%20de%20P%C3%A1scoa&amp;body=Ol%C3%A1%2C%20suporte%20do%20Gerenciador%20de%20P%C3%A1scoa!%0A%0A%5BDigite%20aqui%20a%20sua%20mensagem%20ou%20d%C3%BAvida%5D%0A%0A---%20Informa%C3%A7%C3%B5es%20do%20Aplicativo%20---%0AAplicativo%3A%20Gerenciador%20de%20P%C3%A1scoa%20(Android)%0AVers%C3%A3o%3A%203.0.0%0A---------------------------------">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              suportelinsrafa@gmail.com
+            </a>
+            <button type="button" class="btn-copy-inline" id="copyEmailCard">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              Copiar endereço
+            </button>
+          </div>
+          <p class="contact-hint">
+            Ao clicar no botão acima, seu aplicativo de e-mail abrirá automaticamente com o assunto "Suporte do Gerenciador de Páscoa" e os dados do aplicativo preenchidos para agilizar o atendimento.
           </p>
-          <div class="contact-card">
-            <p><strong>Aplicativo:</strong> Gerenciador de Páscoa (Android — Versão 3.0.0)</p>
-            <p><strong>Desenvolvedor / Encarregado:</strong> Rafael Sales Lins</p>
-            <p><strong>Localização:</strong> Brasil</p>
-            <div>
-              <a class="btn-email" href="mailto:suportelinsrafa@gmail.com?subject=Suporte%20do%20Gerenciador%20de%20P%C3%A1scoa&amp;body=Ol%C3%A1%2C%20suporte%20do%20Gerenciador%20de%20P%C3%A1scoa!%0A%0A%5BDigite%20aqui%20a%20sua%20mensagem%20ou%20d%C3%BAvida%5D%0A%0A---%20Informa%C3%A7%C3%B5es%20do%20Aplicativo%20---%0AAplicativo%3A%20Gerenciador%20de%20P%C3%A1scoa%20(Android)%0AVers%C3%A3o%3A%203.0.0%0A---------------------------------">
-                ✉️ suportelinsrafa@gmail.com
-              </a>
-            </div>
-            <p class="contact-hint">
-              Ao clicar no botão acima, seu aplicativo de e-mail abrirá automaticamente com o assunto "Suporte do Gerenciador de Páscoa" e os dados do aplicativo preenchidos para agilizar o atendimento.
-            </p>
-          </div>
-        </section>
-      </article>
-    </div>
+        </div>
+      </section>
+    </article>
   </main>
 
   <footer>
     <p>&copy; 2026 Gerenciador de Páscoa — Desenvolvido por Rafael Sales Lins. Todos os direitos reservados.</p>
   </footer>
 
-  <button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo da página" title="Voltar ao topo">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M18 15l-6-6-6 6"/>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo" title="Voltar ao topo">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"/>
     </svg>
-    <span class="btt-label">Topo</span>
   </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    E-mail copiado: suportelinsrafa@gmail.com
+  </div>
 
   <script>
     (function () {
       const root = document.documentElement;
-      const btn = document.getElementById("themeToggle");
-      const icon = document.getElementById("themeIcon");
-      const label = document.getElementById("themeLabel");
+      const themeBtn = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
       const metaTheme = document.getElementById("metaThemeColor");
-      const backToTop = document.getElementById("backToTop");
       const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+      const SUN_SVG = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+      const MOON_SVG = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 
       try {
         const saved = localStorage.getItem("gerenciador-pascoa-theme");
@@ -1282,42 +1703,135 @@
         return media.matches;
       }
 
-      function syncThemeUI() {
+      function syncThemeButton() {
         const dark = isDarkNow();
-        icon.textContent = dark ? "☀️" : "🌙";
-        label.textContent = dark ? "Claro" : "Escuro";
+        themeIcon.innerHTML = dark ? SUN_SVG : MOON_SVG;
+        themeLabel.textContent = dark ? "Claro" : "Escuro";
         if (metaTheme) {
           metaTheme.setAttribute("content", dark ? "#5E2216" : "#E87150");
         }
       }
 
-      btn.addEventListener("click", function () {
+      themeBtn.addEventListener("click", function () {
         const next = isDarkNow() ? "light" : "dark";
         root.setAttribute("data-theme", next);
         try {
           localStorage.setItem("gerenciador-pascoa-theme", next);
         } catch (e) {}
-        syncThemeUI();
+        syncThemeButton();
       });
 
-      media.addEventListener("change", syncThemeUI);
-      syncThemeUI();
+      media.addEventListener("change", syncThemeButton);
+      syncThemeButton();
 
-      /* Controle do botão Voltar ao Topo */
-      function syncBackToTop() {
-        if (window.scrollY > 280) {
-          backToTop.classList.add("visible");
+      /* Copiar e-mail e imprimir PDF */
+      const EMAIL = "suportelinsrafa@gmail.com";
+      const toast = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("visible");
+        }, 2500);
+      }
+
+      function copySupportEmail() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(EMAIL).then(function () {
+            showToast("E-mail copiado: " + EMAIL);
+          }).catch(function () {
+            fallbackCopy();
+          });
         } else {
-          backToTop.classList.remove("visible");
+          fallbackCopy();
         }
+      }
+
+      function fallbackCopy() {
+        const area = document.createElement("textarea");
+        area.value = EMAIL;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand("copy");
+          showToast("E-mail copiado: " + EMAIL);
+        } catch (e) {
+          showToast("Suporte: " + EMAIL);
+        }
+        document.body.removeChild(area);
+      }
+
+      document.getElementById("copyEmailTop").addEventListener("click", copySupportEmail);
+      document.getElementById("copyEmailCard").addEventListener("click", copySupportEmail);
+      document.getElementById("printPageBtn").addEventListener("click", function () {
+        window.print();
+      });
+
+      /* Progresso de leitura, Voltar ao topo e Scrollspy na sidebar + chips mobile */
+      const progressBar = document.getElementById("readingProgress");
+      const backToTop = document.getElementById("backToTop");
+      const sections = Array.from(document.querySelectorAll("section.policy-section[id]"));
+      const sideLinks = Array.from(document.querySelectorAll("#sidebarNav a"));
+      const mobileLinks = Array.from(document.querySelectorAll("#mobileToc a"));
+      const mobileTocScroll = document.getElementById("mobileToc");
+
+      function setActiveSection(id) {
+        sideLinks.forEach(function (link) {
+          const match = link.getAttribute("href") === "#" + id;
+          link.classList.toggle("active", match);
+          if (match) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+
+        mobileLinks.forEach(function (link) {
+          const match = link.getAttribute("href") === "#" + id;
+          link.classList.toggle("active", match);
+          if (match && mobileTocScroll && mobileTocScroll.offsetParent !== null) {
+            const targetLeft = link.offsetLeft - (mobileTocScroll.clientWidth - link.offsetWidth) / 2;
+            mobileTocScroll.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          }
+        });
+      }
+
+      function updateOnScroll() {
+        const scrollTop = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+        progressBar.style.width = pct.toFixed(1) + "%";
+
+        backToTop.classList.toggle("visible", scrollTop > 320);
+
+        if (window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 16) {
+          setActiveSection(sections[sections.length - 1].id);
+          return;
+        }
+
+        const offset = 150;
+        let currentId = sections[0].id;
+        for (let i = 0; i < sections.length; i++) {
+          if (sections[i].getBoundingClientRect().top <= offset) {
+            currentId = sections[i].id;
+          }
+        }
+        setActiveSection(currentId);
       }
 
       backToTop.addEventListener("click", function () {
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
-      window.addEventListener("scroll", syncBackToTop, { passive: true });
-      syncBackToTop();
+      window.addEventListener("scroll", updateOnScroll, { passive: true });
+      window.addEventListener("resize", updateOnScroll, { passive: true });
+      updateOnScroll();
     })();
   </script>
 </body>
