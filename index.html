@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#E87150" id="metaThemeColor" />
   <title>Política de Privacidade — Gerenciador de Páscoa</title>
-  <meta name="description" content="Política de Privacidade do aplicativo Gerenciador de Páscoa para Android. Transparência sobre armazenamento local, backup em nuvem, assinaturas Confeiteiro Pro e conformidade com a LGPD." />
+  <meta name="description" content="Política de Privacidade do aplicativo Gerenciador de Páscoa para Android. Transparência sobre armazenamento local criptografado (SQLCipher), backup em nuvem, licença Confeiteiro Pro vitalícia, retenção por inatividade e conformidade com a LGPD." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='24' fill='%23FFFBF5'/%3E%3Cpath d='M42 36 C36 34 36 24 43 21 C46 13 62 13 65 21 C73 23 73 33 67 36 L65 46 H44 Z' fill='%23FFE4F2' stroke='%234A2010' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='54' cy='50' r='9' fill='%23F4B950' stroke='%234A2010' stroke-width='2.6'/%3E%3Cpath d='M25 60 C17 59 17 70 26 70' fill='none' stroke='%234A2010' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M83 60 C91 59 91 70 82 70' fill='none' stroke='%234A2010' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M25 58 H83 L79 79 C77 85 70 88 54 88 C38 88 31 85 29 79 Z' fill='%23FF8450' stroke='%234A2010' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M24 57 Q54 64 84 57' fill='none' stroke='%23D9A7F0' stroke-width='4.2' stroke-linecap='round'/%3E%3Cpath d='M24 57 Q54 64 84 57' fill='none' stroke='%234A2010' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='73' r='3.4' fill='%233B190B'/%3E%3Ccircle cx='64' cy='73' r='3.4' fill='%233B190B'/%3E%3Cpath d='M51 74 Q54 77.5 57 74' fill='none' stroke='%233B190B' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <style>
     /* Paleta oficial do Gerenciador de Páscoa (ui/theme/Color.kt — Material Design 3 Claro & Escuro) */
@@ -1304,9 +1304,8 @@
 
       <div class="hero-meta-box">
         <div><strong>Desenvolvedor:</strong> Rafael Sales Lins</div>
-        <div><strong>Versão:</strong> 3.0.0</div>
-        <div><strong>Criado em:</strong> Maio de 2026</div>
-        <div><strong>Atualizado em:</strong> 19 de Junho de 2026</div>
+        <div><strong>Versão:</strong> 3.0.1</div>
+        <div><strong>Atualizado em:</strong> Dezembro de 2026</div>
       </div>
     </div>
     <div class="hero-curve-edge" aria-hidden="true">
@@ -1323,9 +1322,9 @@
       <a href="#permissoes">2. Permissões</a>
       <a href="#publicidade">3. Anúncios</a>
       <a href="#seguranca-backup">4. Segurança e Backup</a>
-      <a href="#assinaturas">5. Assinaturas Pro</a>
+      <a href="#assinaturas">5. Confeiteiro Pro</a>
       <a href="#pagamentos-terceiros">6. Pix e Links</a>
-      <a href="#exclusao-lgpd">7. Exclusão e LGPD</a>
+      <a href="#exclusao-lgpd">7. Retenção e LGPD</a>
       <a href="#menores">8. Menores</a>
       <a href="#alteracoes">9. Alterações</a>
       <a href="#contato">10. Contato (LGPD)</a>
@@ -1342,9 +1341,9 @@
           <a href="#permissoes">2. Permissões</a>
           <a href="#publicidade">3. Anúncios e Cookies</a>
           <a href="#seguranca-backup">4. Segurança e Backup</a>
-          <a href="#assinaturas">5. Assinaturas Pro</a>
+          <a href="#assinaturas">5. Confeiteiro Pro</a>
           <a href="#pagamentos-terceiros">6. Pix e Links Externos</a>
-          <a href="#exclusao-lgpd">7. Exclusão e LGPD</a>
+          <a href="#exclusao-lgpd">7. Retenção, Exclusão e LGPD</a>
           <a href="#menores">8. Menores de Idade</a>
           <a href="#alteracoes">9. Alterações</a>
           <a href="#contato">10. Contato (LGPD)</a>
@@ -1408,10 +1407,10 @@
             <strong>Autenticação do Google (Credential Manager / Firebase Auth):</strong> Opcionalmente, ao entrar com sua conta Google para sincronização em nuvem, o aplicativo acessa apenas seu <strong>nome, endereço de e-mail e foto de perfil pública</strong> para identificar sua conta. <strong>Não temos acesso à sua senha.</strong>
           </li>
           <li class="accent-amber">
-            <strong>Sessão Anônima Local:</strong> Caso opte por usar o app sem vincular sua conta Google, um identificador temporário anônimo mantém seu catálogo e encomendas operando normalmente. Ao vincular sua conta Google depois, seus dados locais são migrados com segurança.
+            <strong>Sessão Anônima Local:</strong> Caso opte por usar o app sem vincular sua conta Google, um identificador temporário anônimo mantém seu catálogo e encomendas operando normalmente. Ao vincular sua conta Google depois, seus dados são migrados com segurança e a conta anônima anterior é removida. Contas anônimas inativas há mais de 90 dias (sem licença Pro) são removidas automaticamente da nuvem.
           </li>
           <li class="accent-purple">
-            <strong>Dados de Gestão da Confeitaria:</strong> Encomendas, nomes/contatos de clientes inseridos por você, catálogo de produtos, sabores, adicionais, endereço de retirada e chaves cadastradas na Carteira Pix são utilizados exclusivamente para gerar seus recibos, PDFs e relatórios de produção.
+            <strong>Dados de Gestão da Confeitaria:</strong> Encomendas, nomes/contatos de clientes inseridos por você, catálogo personalizado de produtos (como ovos de Páscoa, bolos no pote, fatias de bolo e doces em geral), sabores, adicionais, endereço de retirada e chaves cadastradas na Carteira Pix são utilizados exclusivamente para gerar seus recibos, PDFs e relatórios de produção.
           </li>
           <li class="accent-green">
             <strong>Google Play Services e Google AdMob:</strong> Utilizados respectivamente para o funcionamento básico no ecossistema Android e para exibição de anúncios na versão gratuita.
@@ -1437,7 +1436,7 @@
             <span class="label">Acesso à Internet</span>
             <span class="value">
               <code>INTERNET</code><br />
-              Necessária para sincronização em nuvem (Firebase), validação de assinaturas, carregamento de foto de perfil e exibição de anúncios na versão gratuita.
+              Necessária para sincronização em nuvem (Firebase), validação segura da licença Confeiteiro Pro, carregamento de foto de perfil e exibição de anúncios na versão gratuita.
             </span>
           </div>
           <div class="info-tile">
@@ -1450,15 +1449,8 @@
           <div class="info-tile">
             <span class="label">Reagendamento de Alertas</span>
             <span class="value">
-              <code>RECEIVE_BOOT_COMPLETED</code> e <code>WAKE_LOCK</code><br />
-              Garantem que seus lembretes de encomendas continuem programados automaticamente mesmo após reiniciar o celular.
-            </span>
-          </div>
-          <div class="info-tile">
-            <span class="label">Sincronização Segura</span>
-            <span class="value">
-              <code>FOREGROUND_SERVICE</code> e <code>FOREGROUND_SERVICE_DATA_SYNC</code><br />
-              Permitem concluir tarefas de sincronização e backup de dados em andamento sem interrupções bruscas do sistema.
+              <code>RECEIVE_BOOT_COMPLETED</code><br />
+              Garante que seus lembretes de encomendas continuem programados automaticamente mesmo após reiniciar o celular.
             </span>
           </div>
           <div class="info-tile">
@@ -1485,7 +1477,7 @@
         </p>
         <ul>
           <li><strong>Identificador de Publicidade:</strong> O Google AdMob e prestadores de serviços parceiros podem coletar o seu ID de publicidade (<code>AD_ID</code>), cookies ou tecnologias semelhantes para exibir anúncios relevantes, mensurar desempenho e prevenir fraudes.</li>
-          <li><strong>Experiência sem Anúncios:</strong> Assinantes do plano <strong>Confeiteiro Pro</strong> desfrutam de uma experiência totalmente livre de anúncios.</li>
+          <li><strong>Experiência sem Anúncios:</strong> Usuários com a licença vitalícia <strong>Confeiteiro Pro</strong> desfrutam de uma experiência totalmente livre de anúncios.</li>
           <li><strong>Controle pelo Usuário:</strong> Você pode redefinir ou desativar a personalização de anúncios nas configurações de privacidade do seu aparelho Android. Para mais detalhes, consulte a <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Política de Privacidade e Anúncios do Google</a>.</li>
         </ul>
       </section>
@@ -1500,7 +1492,7 @@
           <h2>4. Segurança, Armazenamento e Backup</h2>
         </div>
         <p>
-          Os dados inseridos no aplicativo são tratados com medidas comercialmente aceitáveis de proteção. No uso offline, seus registros ficam armazenados localmente no banco de dados protegido do dispositivo; ao ativar o login Google, os dados são sincronizados com criptografia em trânsito (HTTPS/TLS) e em repouso nos servidores do <strong>Google Firebase (Cloud Firestore)</strong>.
+          Os dados inseridos no aplicativo são tratados com medidas técnicas rigorosas de proteção. No aparelho, seus registros ficam armazenados em um cofre local criptografado com <strong>SQLCipher (AES-256)</strong> protegido pelo <strong>Android Keystore</strong> (e sem backup automático em texto claro); na nuvem, a sincronização utiliza criptografia em trânsito (HTTPS/TLS), proteção antiabuso via <strong>Firebase App Check (Play Integrity)</strong> e armazenamento criptografado em repouso nos servidores do <strong>Google Firebase (Cloud Firestore)</strong>.
         </p>
 
         <h3>4.1. Backup e Armazenamento Local (<code>.json</code>)</h3>
@@ -1531,8 +1523,8 @@
             </svg>
           </summary>
           <div class="tech-details-body">
-            <div>• <strong>Banco de dados local:</strong> Armazenamento privado no dispositivo via Android Room (SQLite), acessível apenas pelo aplicativo.</div>
-            <div>• <strong>Nuvem opcional:</strong> Autenticação via Google Credential Manager / Firebase Auth e sincronização criptografada (HTTPS/TLS) no Cloud Firestore.</div>
+            <div>• <strong>Cofre local criptografado:</strong> Armazenamento privado no dispositivo via Android Room + <strong>SQLCipher (AES-256)</strong> com chave protegida pelo Android Keystore, acessível apenas pelo aplicativo.</div>
+            <div>• <strong>Nuvem e sincronização:</strong> Autenticação via Google Credential Manager / Firebase Auth, proteção via Firebase App Check (Play Integrity), fila offline com WorkManager e sincronização criptografada (HTTPS/TLS) no Cloud Firestore.</div>
             <div>• <strong>Backup portátil:</strong> Exportação e importação em arquivo <code>.json</code> via <em>Storage Access Framework</em> nativo do Android.</div>
             <div>• <strong>Compartilhamento de PDFs:</strong> Envio temporário seguro via <code>FileProvider</code> apenas quando acionado por você.</div>
           </div>
@@ -1546,14 +1538,14 @@
               <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
             </svg>
           </div>
-          <h2>5. Assinaturas e Recursos Premium (Confeiteiro Pro)</h2>
+          <h2>5. Recursos Premium (Confeiteiro Pro Vitalício)</h2>
         </div>
         <p>
-          O Gerenciador de Páscoa oferece planos de assinatura <strong>Confeiteiro Pro</strong> (Mensal, Trimestral e Anual) para desbloquear pedidos ilimitados, geração de PDFs ilimitada e navegação sem anúncios:
+          O Gerenciador de Páscoa oferece a licença <strong>Confeiteiro Pro</strong> em formato de <strong>compra única vitalícia</strong> (sem mensalidades nem cobranças recorrentes) para desbloquear pedidos ilimitados, geração de PDFs ilimitada e navegação sem anúncios:
         </p>
         <ul>
           <li><strong>Processamento Exclusivo via Google Play:</strong> Todas as transações são processadas exclusivamente pelo <strong>Google Play Billing</strong>. O aplicativo <strong>não coleta, processa nem armazena</strong> números de cartão de crédito ou dados bancários.</li>
-          <li><strong>Validação de Assinatura:</strong> Utilizamos o <strong>RevenueCat</strong> integrado à Google Play Store exclusivamente para receber o status da sua assinatura (ativa, renovada ou cancelada) e liberar automaticamente os recursos Pro na sua conta.</li>
+          <li><strong>Validação Segura no Servidor:</strong> Utilizamos <strong>Cloud Functions for Firebase</strong> integradas diretamente à <strong>Google Play Developer API</strong> exclusivamente para verificar a autenticidade do recibo da compra, prevenir fraudes ou estornos e vincular a licença vitalícia à sua conta Google.</li>
         </ul>
       </section>
 
@@ -1582,18 +1574,35 @@
               <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
             </svg>
           </div>
-          <h2>7. Exclusão de Dados e Direitos (LGPD)</h2>
+          <h2>7. Retenção, Exclusão de Dados e Direitos (LGPD)</h2>
         </div>
         <p>
           Em conformidade com a <strong>Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018)</strong>, você tem controle total sobre seus dados e pode solicitar acesso, correção ou exclusão definitiva a qualquer momento:
         </p>
         <ul>
-          <li><strong>Exclusão imediata pelo aplicativo:</strong> Se estiver conectado com sua conta Google, acesse <em>Configurações &gt; Suporte &gt; Excluir Conta e Dados</em>. Essa ação remove de forma irreversível seus produtos, sabores, encomendas, dados da loja na nuvem (Firestore) e sua conta no Firebase Authentication.</li>
+          <li><strong>Exclusão imediata pelo aplicativo:</strong> Se estiver conectado com sua conta Google, acesse <em>Configurações &gt; Suporte &gt; Excluir Conta e Dados</em>. Essa ação remove de forma irreversível seus produtos, sabores, encomendas, dados da loja na nuvem (Firestore), o cofre local criptografado no aparelho e sua conta no Firebase Authentication.</li>
           <li><strong>Exclusão de dados locais:</strong> Para apagar dados mantidos apenas offline no aparelho, basta limpar os dados do app em <em>Configurações do Android &gt; Aplicativos &gt; Gerenciador de Páscoa &gt; Armazenamento &gt; Limpar dados</em> ou desinstalar o aplicativo.</li>
           <li><strong>Solicitação por e-mail:</strong> Você também pode solicitar a exclusão permanente da sua conta e dados sincronizados enviando um e-mail a partir da conta cadastrada para <a href="mailto:suportelinsrafa@gmail.com?subject=%5BGerenciador%20de%20P%C3%A1scoa%5D%20Solicita%C3%A7%C3%A3o%20de%20Exclus%C3%A3o%20de%20Conta%20e%20Dados&amp;body=Ol%C3%A1%2C%20suporte%20do%20Gerenciador%20de%20P%C3%A1scoa!%0A%0AGostaria%20de%20solicitar%20a%20exclus%C3%A3o%20permanente%20da%20minha%20conta%20e%20de%20todos%20os%20meus%20dados%20sincronizados.%0A%0A---%20Informa%C3%A7%C3%B5es%20do%20Aplicativo%20---%0AAplicativo%3A%20Gerenciador%20de%20P%C3%A1scoa%20(Android)%0AE-mail%20da%20Conta%20no%20App%3A%20%0A---------------------------------">suportelinsrafa@gmail.com</a>.</li>
         </ul>
-        <p class="muted">
-          Observação: assinaturas recorrentes ativas do plano Confeiteiro Pro devem ser canceladas diretamente na Google Play Store para interromper cobranças futuras. Backups locais (<code>.json</code>) exportados por você permanecem sob sua guarda no local onde foram salvos.
+
+        <h3>7.1. Retenção e Exclusão Automática por Inatividade</h3>
+        <p>
+          Seguindo o princípio da minimização e limitação do armazenamento da LGPD, mantemos seus dados na nuvem apenas enquanto a conta estiver ativa, com rotina automatizada de limpeza semanal para contas inativas sem licença paga:
+        </p>
+        <ul class="feature-list">
+          <li class="accent-amber">
+            <strong>Contas Anônimas Inativas (90 dias):</strong> Contas temporárias criadas sem vínculo Google e sem licença Confeiteiro Pro que permanecerem sem atividade por mais de <strong>90 dias</strong> são excluídas automaticamente da nuvem (Firebase Authentication e Cloud Firestore).
+          </li>
+          <li>
+            <strong>Contas Google Inativas (2 anos):</strong> Contas vinculadas ao Google sem licença Confeiteiro Pro que permanecerem sem atividade por mais de <strong>2 anos (730 dias)</strong> são excluídas automaticamente da nuvem, junto aos respectivos dados sincronizados.
+          </li>
+          <li class="accent-green">
+            <strong>Proteção Vitalícia (Confeiteiro Pro):</strong> Contas com a licença vitalícia <strong>Confeiteiro Pro</strong> ativa <strong>não são excluídas automaticamente por inatividade</strong>, preservando o benefício adquirido. Mesmo assim, o titular pode solicitar ou executar a exclusão definitiva a qualquer momento.
+          </li>
+        </ul>
+
+        <p class="muted" style="margin-top: 14px;">
+          Observação: a licença Confeiteiro Pro é uma compra única vitalícia (sem cobranças recorrentes). Backups locais (<code>.json</code>) exportados por você permanecem sob sua guarda exclusiva no local onde foram salvos.
         </p>
       </section>
 
@@ -1638,12 +1647,12 @@
           Se você tiver dúvidas sobre esta Política de Privacidade, solicitações relacionadas à LGPD ou precisar de ajuda com o <strong>Gerenciador de Páscoa</strong>, fale diretamente com o nosso suporte:
         </p>
         <div class="contact-card">
-          <p><strong>Aplicativo:</strong> Gerenciador de Páscoa (Android — Versão 3.0.0)</p>
+          <p><strong>Aplicativo:</strong> Gerenciador de Páscoa (Android — Versão 3.0.1)</p>
           <p><strong>Desenvolvedor / Encarregado:</strong> Rafael Sales Lins</p>
           <p><strong>Localização:</strong> Brasil</p>
-          <p><strong>Nosso Site:</strong> <a href="https://rafaelblack92-design.github.io/" target="_blank" rel="noopener noreferrer">APPs LinsRafa</a></p>
+          <p><strong>GitHub:</strong> <a href="https://github.com/rafaelblack92-design" target="_blank" rel="noopener noreferrer">github.com/rafaelblack92-design</a></p>
           <div class="contact-actions">
-            <a class="btn-email" href="mailto:suportelinsrafa@gmail.com?subject=Suporte%20do%20Gerenciador%20de%20P%C3%A1scoa&amp;body=Ol%C3%A1%2C%20suporte%20do%20Gerenciador%20de%20P%C3%A1scoa!%0A%0A%5BDigite%20aqui%20a%20sua%20mensagem%20ou%20d%C3%BAvida%5D%0A%0A---%20Informa%C3%A7%C3%B5es%20do%20Aplicativo%20---%0AAplicativo%3A%20Gerenciador%20de%20P%C3%A1scoa%20(Android)%0AVers%C3%A3o%3A%203.0.0%0A---------------------------------">
+            <a class="btn-email" href="mailto:suportelinsrafa@gmail.com?subject=Suporte%20do%20Gerenciador%20de%20P%C3%A1scoa&amp;body=Ol%C3%A1%2C%20suporte%20do%20Gerenciador%20de%20P%C3%A1scoa!%0A%0A%5BDigite%20aqui%20a%20sua%20mensagem%20ou%20d%C3%BAvida%5D%0A%0A---%20Informa%C3%A7%C3%B5es%20do%20Aplicativo%20---%0AAplicativo%3A%20Gerenciador%20de%20P%C3%A1scoa%20(Android)%0AVers%C3%A3o%3A%203.0.1%0A---------------------------------">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
               </svg>
