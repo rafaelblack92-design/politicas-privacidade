@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#E87150" id="metaThemeColor" />
   <title>Política de Privacidade — Gerenciador de Páscoa</title>
-  <meta name="description" content="Política de Privacidade do aplicativo Gerenciador de Páscoa para Android. Transparência sobre armazenamento local criptografado (SQLCipher), backup em nuvem, licença Confeiteiro Pro vitalícia, retenção por inatividade e conformidade com a LGPD." />
+  <meta name="description" content="Política de Privacidade do aplicativo Gerenciador de Páscoa para Android. Transparência sobre armazenamento local criptografado (SQLCipher), backup em nuvem, licença Confeiteiro Pro vitalícia, telemetria sem dados pessoais, retenção por inatividade e conformidade com a LGPD." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='24' fill='%23FFFBF5'/%3E%3Cpath d='M42 36 C36 34 36 24 43 21 C46 13 62 13 65 21 C73 23 73 33 67 36 L65 46 H44 Z' fill='%23FFE4F2' stroke='%234A2010' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='54' cy='50' r='9' fill='%23F4B950' stroke='%234A2010' stroke-width='2.6'/%3E%3Cpath d='M25 60 C17 59 17 70 26 70' fill='none' stroke='%234A2010' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M83 60 C91 59 91 70 82 70' fill='none' stroke='%234A2010' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M25 58 H83 L79 79 C77 85 70 88 54 88 C38 88 31 85 29 79 Z' fill='%23FF8450' stroke='%234A2010' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M24 57 Q54 64 84 57' fill='none' stroke='%23D9A7F0' stroke-width='4.2' stroke-linecap='round'/%3E%3Cpath d='M24 57 Q54 64 84 57' fill='none' stroke='%234A2010' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='73' r='3.4' fill='%233B190B'/%3E%3Ccircle cx='64' cy='73' r='3.4' fill='%233B190B'/%3E%3Cpath d='M51 74 Q54 77.5 57 74' fill='none' stroke='%233B190B' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <style>
     /* Paleta oficial do Gerenciador de Páscoa (ui/theme/Color.kt — Material Design 3 Claro & Escuro) */
@@ -126,8 +126,13 @@
       box-sizing: border-box;
     }
 
+    @view-transition {
+      navigation: auto;
+    }
+
     html {
       scroll-behavior: smooth;
+      color-scheme: light dark;
     }
 
     body {
@@ -210,6 +215,126 @@
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
+    }
+
+    /* Chave compacta na topbar (desktop) para alternar entre Privacidade e Termos */
+    .topbar-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-variant);
+      border: 1px solid color-mix(in srgb, var(--outline) 65%, transparent);
+    }
+
+    .topbar-switcher a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .topbar-switcher a:hover {
+      color: var(--on-surface);
+    }
+
+    .topbar-switcher a.active {
+      background: var(--surface);
+      color: var(--primary);
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10);
+    }
+
+    .topbar-switcher a svg.icon {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Chave principal de páginas no cabeçalho Hero (visível em mobile e desktop) */
+    .hero-switcher-wrap {
+      position: relative;
+      max-width: 1080px;
+      margin: 0 auto 22px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .doc-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: rgba(24, 9, 6, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      max-width: 100%;
+    }
+
+    .doc-switcher a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.86);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+    }
+
+    .doc-switcher a:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .doc-switcher a.active {
+      background: #FFFFFF;
+      color: #5B2116;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(24, 9, 6, 0.28);
+    }
+
+    .doc-switcher a svg.icon {
+      width: 15px;
+      height: 15px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-links a.active {
+      color: var(--on-surface);
+      font-weight: 700;
     }
 
     .action-btn {
@@ -936,6 +1061,8 @@
     .action-btn:focus-visible,
     .sidebar-nav a:focus-visible,
     .mobile-toc a:focus-visible,
+    .topbar-switcher a:focus-visible,
+    .doc-switcher a:focus-visible,
     .btn-email:focus-visible,
     .btn-copy-inline:focus-visible {
       outline: 3px solid var(--primary);
@@ -969,6 +1096,9 @@
 
     /* Responsividade */
     @media (max-width: 900px) {
+      .topbar-switcher {
+        display: none;
+      }
       .sidebar {
         display: none;
       }
@@ -996,7 +1126,19 @@
         display: none;
       }
       .hero {
-        padding: 28px 16px 48px;
+        padding: 24px 16px 48px;
+      }
+      .hero-switcher-wrap {
+        margin-bottom: 18px;
+      }
+      .doc-switcher {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .doc-switcher a {
+        padding: 9px 10px;
+        font-size: 0.82rem;
       }
       .hero-main {
         flex-direction: column;
@@ -1013,14 +1155,22 @@
       }
     }
 
+    @media (max-width: 440px) {
+      .switcher-full-only {
+        display: none;
+      }
+    }
+
     @media print {
       .topbar,
       .mobile-toc,
       .sidebar,
+      .hero-switcher-wrap,
       .hero-curve-edge,
       .back-to-top,
       .toast,
-      .btn-copy-inline {
+      .btn-copy-inline,
+      .footer-links {
         display: none !important;
       }
       .hero {
@@ -1103,6 +1253,21 @@
         </span>
       </a>
 
+      <nav class="topbar-switcher" aria-label="Alternar documento legal">
+        <a href="index.html" class="active" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+          Privacidade
+        </a>
+        <a href="termos.html">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          Termos de Uso
+        </a>
+      </nav>
+
       <div class="topbar-actions">
         <button type="button" class="action-btn" id="copyEmailTop" aria-label="Copiar e-mail de suporte" title="Copiar e-mail de suporte">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1133,6 +1298,22 @@
   </header>
 
   <section class="hero" id="topo">
+    <div class="hero-switcher-wrap">
+      <nav class="doc-switcher" aria-label="Documentos legais do Gerenciador de Páscoa">
+        <a href="index.html" class="active" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span><span class="switcher-full-only">Política de </span>Privacidade</span>
+        </a>
+        <a href="termos.html">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          Termos de Uso
+        </a>
+      </nav>
+    </div>
     <div class="hero-inner">
       <div class="hero-main">
         <div class="app-icon-wrap" aria-hidden="true">
@@ -1415,6 +1596,12 @@
           <li class="accent-green">
             <strong>Google Play Services e Google AdMob:</strong> Utilizados respectivamente para o funcionamento básico no ecossistema Android e para exibição de anúncios na versão gratuita.
           </li>
+          <li>
+            <strong>Telemetria Técnica e Diagnóstico de Erros (Firebase Analytics e Firebase Crashlytics/NDK):</strong> Ativos apenas em versões de produção para monitorar estabilidade, falhas inesperadas e métricas agregadas de navegação (como telas acessadas e tipo de plano). Seguimos política estrita de <strong>Zero PII</strong>: nunca enviamos nomes ou telefones de clientes, e-mails, chaves Pix, endereços, observações ou nomes personalizados de produtos/sabores para telemetria ou relatórios de falha.
+          </li>
+          <li class="accent-amber">
+            <strong>Consulta de CEP (API Pública ViaCEP):</strong> Quando você informa opcionalmente um CEP nas configurações de endereço de retirada, o aplicativo envia apenas os 8 dígitos do CEP para <code>viacep.com.br</code> para preencher automaticamente rua, bairro, cidade e estado, sem transmitir dados pessoais identificáveis.
+          </li>
         </ul>
       </section>
 
@@ -1526,6 +1713,7 @@
             <div>• <strong>Cofre local criptografado:</strong> Armazenamento privado no dispositivo via Android Room + <strong>SQLCipher (AES-256)</strong> com chave protegida pelo Android Keystore, acessível apenas pelo aplicativo.</div>
             <div>• <strong>Nuvem e sincronização:</strong> Autenticação via Google Credential Manager / Firebase Auth, proteção via Firebase App Check (Play Integrity), fila offline com WorkManager e sincronização criptografada (HTTPS/TLS) no Cloud Firestore.</div>
             <div>• <strong>Backup portátil:</strong> Exportação e importação em arquivo <code>.json</code> via <em>Storage Access Framework</em> nativo do Android.</div>
+            <div>• <strong>Telemetria e autopreenchimento:</strong> Firebase Analytics e Firebase Crashlytics (NDK) operando sob política Zero PII para diagnóstico técnico em produção; consulta opcional de CEP via API pública ViaCEP.</div>
             <div>• <strong>Compartilhamento de PDFs:</strong> Envio temporário seguro via <code>FileProvider</code> apenas quando acionado por você.</div>
           </div>
         </details>
@@ -1674,6 +1862,11 @@
   </main>
 
   <footer>
+    <div class="footer-links" aria-label="Links legais">
+      <a href="index.html" class="active" aria-current="page">Política de Privacidade</a>
+      <span aria-hidden="true">•</span>
+      <a href="termos.html">Termos de Uso</a>
+    </div>
     <p>&copy; 2026 Gerenciador de Páscoa — Desenvolvido por Rafael Sales Lins. Todos os direitos reservados.</p>
   </footer>
 
